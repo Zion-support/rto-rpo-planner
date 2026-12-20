@@ -1,0 +1,26 @@
+name: RTO/RPO planner localization QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  localized-planner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify generated pages and exhaustive baseline parity
+        run: |
+          node scripts/render.mjs --check
+          node --test tests/planner.test.mjs
+      - name: Install pinned Chromium test tooling
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.61.1
+          npx playwright install --with-deps chromium
+      - name: Exercise all five languages at two widths
+        run: node tests/browser.mjs

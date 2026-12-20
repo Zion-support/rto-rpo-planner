@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planificateur de reprise après sinistre (RTO/RPO) | Zion Tech Group</title>
+<meta name="description" content="Comparez des niveaux de reprise après sinistre, des catégories de coût et des étapes de préparation à partir d’objectifs RTO et RPO.">
+<link rel="canonical" href="https://ziontechgroup.com/rto-rpo-planner/index-fr.html">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/rto-rpo-planner/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/rto-rpo-planner/index-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/rto-rpo-planner/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/rto-rpo-planner/index-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/rto-rpo-planner/index-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/rto-rpo-planner/">
+<link rel="stylesheet" href="./assets/planner.css">
+<script type="module" src="./assets/planner.mjs"></script>
+</head><body>
+<main class="wrap">
+<a href="https://ziontechgroup.com" class="brand">Zion Tech Group</a>
+<nav class="locale-switch" aria-label="Langue du planificateur">
+<a lang="en" hreflang="en" href="https://ziontechgroup.com/rto-rpo-planner/#planner-title">English</a>
+<a lang="pt-BR" hreflang="pt-BR" href="https://ziontechgroup.com/rto-rpo-planner/index-pt-br.html#planner-title">Português (Brasil)</a>
+<a lang="es" hreflang="es" href="https://ziontechgroup.com/rto-rpo-planner/index-es.html#planner-title">Español</a>
+<a lang="fr" hreflang="fr" href="https://ziontechgroup.com/rto-rpo-planner/index-fr.html#planner-title" aria-current="page">Français</a>
+<a lang="de" hreflang="de" href="https://ziontechgroup.com/rto-rpo-planner/index-de.html#planner-title">Deutsch</a>
+</nav>
+<h1 id="planner-title" tabindex="-1">🔄 Planificateur de reprise après sinistre (RTO/RPO)</h1>
+<p class="muted">Choisissez vos objectifs de reprise pour obtenir un niveau d’architecture indicatif, une catégorie de coût et des étapes de mise en œuvre. Outil gratuit de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p class="muted legal">Outil de planification uniquement. Il ne constitue ni une garantie de reprise, ni un accord de niveau de service, ni un devis. Les sélections restent dans ce navigateur.</p>
+<label for="rto">Objectif de délai de reprise (RTO) : sous quel délai le service doit-il revenir ?</label>
+<select id="rto"><option value="4">Quelques minutes (quasi immédiat)</option><option value="3">Moins d’une heure</option><option value="2" selected>Le jour même (quelques heures)</option><option value="1">Plusieurs jours</option></select>
+<label for="rpo">Objectif de point de reprise (RPO) : quelle période de données pouvez-vous perdre ?</label>
+<select id="rpo"><option value="4">Quasi nul (réplication synchrone)</option><option value="3">Quelques minutes</option><option value="2" selected>Quelques heures</option><option value="1">Sauvegarde quotidienne</option></select>
+<label for="b">Budget mensuel d’infrastructure (USD)</label>
+<select id="b"><option value="1">Limité (moins de 5 000 USD)</option><option value="2" selected>Modéré (5 000–50 000 USD)</option><option value="3">Entreprise (plus de 50 000 USD)</option></select>
+<button type="button" id="design">Estimer le niveau de reprise</button>
+<section id="out" class="r" aria-label="Niveau de reprise indicatif" hidden>
+<h2 id="result-title" tabindex="-1"></h2><p id="result-description"></p>
+<p><strong>Catégorie de coût:</strong> <span id="result-cost"></span></p>
+<p id="budget-warning" class="warning" hidden>Les objectifs de reprise dépassent la catégorie budgétaire sélectionnée. Revoyez les objectifs ou le budget.</p>
+<h3>Étapes de mise en œuvre</h3>
+<ul><li>Définissez les niveaux de reprise par service.</li><li>Automatisez le basculement si possible.</li><li>Testez les restaurations chaque mois.</li><li>Documentez les RTO et RPO dans le catalogue de services.</li><li>Réexaminez les objectifs après chaque incident.</li></ul>
+</section>
+<section class="net"><h2>Réseau d’applications IA Zion</h2>
+<ul><li><a href="https://ziontechgroup.com">Zion Tech Group : site principal</a></li><li><a href="https://ziontechgroup.com/postmortem-generator/">Générateur de bilan d’incident</a></li><li><a href="https://ziontechgroup.com/incident-runbook/">Générateur de procédures d’incident</a></li><li><a href="https://ziontechgroup.com/slo-calculator/">Calculateur de SLO</a></li><li><a href="https://ziontechgroup.com/green-cloud-picker/">Sélecteur de cloud à moindre empreinte</a></li><li><a href="https://ziontechgroup.com/ai-vendor-comparator/">Comparateur de fournisseurs d’IA</a></li><li><a href="https://compliance.ziontechgroup.com">Auditeur de conformité IA</a></li><li><a href="https://ziontechgroup.com/cloud-services/">Services cloud de Zion</a></li></ul>
+<p>Besoin d’évaluer la résilience ou de planifier la mise en œuvre de la reprise ? <a href="https://ziontechgroup.com/contact/">Contacter Zion</a> →</p></section>
+<p class="muted">© 2026 Zion Tech Group</p>
+</main>
+<footer class="footer"><h2>Une application du réseau Zion</h2><p class="muted">Découvrez d’autres outils gratuits pour l’IA et les opérations informatiques :</p>
+<p><a href="https://ziontechgroup.com/zion-ai-quote-builder/">Générateur de devis IA</a> · <a href="https://ziontechgroup.com/zion-ai-ticket-triage/">Tri des tickets par IA</a> · <a href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/">Comparateur de pièces de rechange</a> · <a href="https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/">Optimiseur des interventions</a> · <a href="https://ziontechgroup.com/zion-ai-rma-tracker/">Suivi des retours (RMA)</a> · <a href="https://ziontechgroup.com/zion-ai-agent-marketplace/">Place de marché des agents</a> · <a href="https://ziontechgroup.com/zion-app-network/">Répertoire des applications</a></p>
+<p><a href="https://ziontechgroup.com/en/plans/">Offres et tarifs</a> · <a href="https://ziontechgroup.com/discovery/">Discovery gratuit</a> · <a href="https://ziontechgroup.com/">ziontechgroup.com</a></p>
+<p><a class="related-calculator" hreflang="fr" href="https://ziontechgroup.com/cloud-cost-estimator/index-fr.html#estimator-title">Estimer le coût mensuel du cloud (USD)</a></p>
+</footer>
+<script type="application/json" id="planner-copy">{"tiers":[["Niveau 1 : Actif-actif multirégion","Réplication synchrone, basculement automatique et exercices de résilience trimestriels. La conception vise à éviter toute perte de données.","Élevé : environ deux fois les dépenses de production."],["Niveau 2 : Secours préconfiguré / Pilot Light+","Réplication asynchrone (quelques minutes), capacité minimale déjà provisionnée et procédures de basculement automatisables.","Moyen : 30–60 % de plus que les dépenses de production."],["Niveau 3 : Sauvegarde et restauration avec IaC","Instantanés fréquents dans une deuxième région, reconstruction par infrastructure en tant que code (IaC) et exercices de restauration documentés.","Faible : 10–25 % de plus que les dépenses de production."],["Niveau 4 : Sauvegardes planifiées","Sauvegardes quotidiennes et restauration manuelle. Réservé aux outils internes non critiques.","Minimal."]]}</script>
+</body></html>
