@@ -29,7 +29,12 @@ test('all locales keep 21 links in order and preserve 11 options and native focu
     const html = fs.readFileSync(new URL('../'+filename(lang), import.meta.url),'utf8');
     assert.ok(html.includes('<html lang="'+lang+'">'));
     assert.ok(html.includes('rel="canonical" href="'+route(lang)+'"'));
-    const destinations = originalLinks.map((href, index) => index === 6 ? green + greenPaths[lang] : href);
+    const destinations = [...originalLinks];
+    destinations[6] = green + greenPaths[lang];
+    const suffix = {'en':'en','pt-BR':'pt','es':'es','fr':'fr','de':'de'}[lang];
+    destinations[17] = 'https://ziontechgroup.com/zion-app-network/directory-' + suffix + '.html';
+    const directoryTags = [...html.matchAll(/<a href="(https:\/\/ziontechgroup\.com\/zion-app-network\/directory-[a-z]+\.html)"([^>]*)>/g)];
+    assert.deepEqual(directoryTags.map(([,href,attrs]) => [href,attrs]), [[destinations[17], ' hreflang="'+lang+'"']]);
     assert.deepEqual([...html.matchAll(/<a href="([^"]+)"/g)].map(x=>x[1]),destinations);
     const greenTag = [...html.matchAll(/<a href="(https:\/\/ziontechgroup\.com\/green-cloud-picker\/[^"]*)"([^>]*)>/g)];
     assert.deepEqual(greenTag.map(([,href,attrs]) => [href,attrs]), [[destinations[6],lang === 'en' ? '' : ' hreflang="'+lang+'"']]);
