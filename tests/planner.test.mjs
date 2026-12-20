@@ -24,6 +24,7 @@ test('exhaustive legacy parity: 4 RTO × 4 RPO × 3 budgets', () => {
 test('all locales keep 21 links in order and preserve 11 options and native focus', () => {
   const green = 'https://ziontechgroup.com/green-cloud-picker/';
   const greenPaths = {en:'', 'pt-BR':'index-pt-br.html',es:'index-es.html',fr:'index-fr.html',de:'index-de.html'};
+  const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
   assert.equal(originalLinks[6],green);
   for (const lang of choices) {
     const html = fs.readFileSync(new URL('../'+filename(lang), import.meta.url),'utf8');
@@ -31,6 +32,7 @@ test('all locales keep 21 links in order and preserve 11 options and native focu
     assert.ok(html.includes('rel="canonical" href="'+route(lang)+'"'));
     const destinations = [...originalLinks];
     destinations[6] = green + greenPaths[lang];
+    destinations[19] = 'https://ziontechgroup.com' + discoveryPaths[lang];
     const suffix = {'en':'en','pt-BR':'pt','es':'es','fr':'fr','de':'de'}[lang];
     destinations[17] = 'https://ziontechgroup.com/zion-app-network/directory-' + suffix + '.html';
     const directoryTags = [...html.matchAll(/<a href="(https:\/\/ziontechgroup\.com\/zion-app-network\/directory-[a-z]+\.html)"([^>]*)>/g)];

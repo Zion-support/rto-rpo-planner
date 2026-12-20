@@ -23,6 +23,9 @@ const greenLocales = new Map(Object.entries(greenPaths).map(([locale,path])=>[gr
 const directoryPaths = {en:'en', 'pt-BR':'pt', es:'es', fr:'fr', de:'de'};
 const directoryURL = lang => 'https://ziontechgroup.com/zion-app-network/directory-'+directoryPaths[lang]+'.html';
 const directoryLocales = new Map(choices.map(lang=>[directoryURL(lang),lang]));
+const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
+const discoveryURL = lang => 'https://ziontechgroup.com' + discoveryPaths[lang];
+const discoveryLocales = new Map(choices.map(lang=>[discoveryURL(lang),lang]));
 const browser = await chromium.launch({headless:true});
 try {
   for(const width of [390,1366]) {
@@ -41,6 +44,10 @@ try {
       }
       if(directoryLocales.has(u)) {
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+directoryLocales.get(u)+'"><title>Directory target</title><h1>Directory target</h1></html>'});
+      }
+      // Mirror the known locale routes without loading or submitting a Discovery form.
+      if(discoveryLocales.has(u)) {
+        return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+discoveryLocales.get(u)+'"><title>Discovery target</title><h1>Discovery target</h1></html>'});
       }
       remote.push(u);
       return route.abort();
@@ -126,7 +133,21 @@ try {
       await page.keyboard.press('Enter');
       await page.waitForURL(pickerURL);
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
-      console.log(lang+' '+width+'px: all 4 tiers, budget warning, keyboard focus, '+next+' link, localized directory and expected picker route verified');
+      await page.goto(local(lang));
+      const footerLinks = page.locator('footer > p:nth-of-type(3) a');
+      assert.equal(await footerLinks.count(),3);
+      assert.equal(await footerLinks.nth(0).getAttribute('href'),'https://ziontechgroup.com/en/plans/');
+      assert.equal(await footerLinks.nth(2).getAttribute('href'),'https://ziontechgroup.com/');
+      await footerLinks.nth(0).press('Tab');
+      await focus('footer a[href="'+discoveryURL(lang)+'"]');
+      await page.keyboard.press('Tab');
+      await focus('footer a[href="https://ziontechgroup.com/"]');
+      await page.keyboard.press('Shift+Tab');
+      await focus('footer a[href="'+discoveryURL(lang)+'"]');
+      await page.keyboard.press('Enter');
+      await page.waitForURL(discoveryURL(lang));
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      console.log(lang+' '+width+'px: all 4 tiers, budget warning, keyboard focus, '+next+' link, localized directory, picker and Discovery verified');
     }
     assert.deepEqual(remote,[]);
     await context.close();
