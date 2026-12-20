@@ -20,6 +20,9 @@ const local=lang=>origin+'/rto-rpo-planner/'+(lang==='en'?'':filename(lang))+'#p
 const green = 'https://ziontechgroup.com/green-cloud-picker/';
 const greenPaths = {en:'', 'pt-BR':'index-pt-br.html',es:'index-es.html',fr:'index-fr.html',de:'index-de.html'};
 const greenLocales = new Map(Object.entries(greenPaths).map(([locale,path])=>[green+path,locale]));
+const directoryPaths = {en:'en', 'pt-BR':'pt', es:'es', fr:'fr', de:'de'};
+const directoryURL = lang => 'https://ziontechgroup.com/zion-app-network/directory-'+directoryPaths[lang]+'.html';
+const directoryLocales = new Map(choices.map(lang=>[directoryURL(lang),lang]));
 const browser = await chromium.launch({headless:true});
 try {
   for(const width of [390,1366]) {
@@ -35,6 +38,9 @@ try {
       // Stub only the five separately verified public picker routes; no CI network requests.
       if(greenLocales.has(u)) {
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+greenLocales.get(u)+'"><title>Picker target</title><h1>Picker target</h1></html>'});
+      }
+      if(directoryLocales.has(u)) {
+        return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+directoryLocales.get(u)+'"><title>Directory target</title><h1>Directory target</h1></html>'});
       }
       remote.push(u);
       return route.abort();
@@ -84,6 +90,22 @@ try {
       assert.equal(await page.locator('#out').getAttribute('data-tier'),'4');
       assert.equal(await page.locator('.related-calculator').getAttribute('hreflang'),lang);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      // Start at native focus after calculation; retain all 15 existing stops before the directory.
+      await focus('#result-title');
+      const beforeDirectory = page.locator('.net a, footer > p:nth-of-type(2) a:not([hreflang])');
+      assert.equal(await beforeDirectory.count(),15);
+      for (const link of await beforeDirectory.all()) {
+        await page.keyboard.press('Tab');
+        assert.equal(await link.evaluate(a=>document.activeElement===a),true);
+      }
+      const directory = page.locator('footer a[href="'+directoryURL(lang)+'"]');
+      assert.equal(await directory.getAttribute('hreflang'),lang);
+      await page.keyboard.press('Tab');
+      assert.equal(await directory.evaluate(a=>document.activeElement===a),true);
+      await page.keyboard.press('Enter');
+      await page.waitForURL(directoryURL(lang));
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.goto(local(lang));
       const next=choices[(i+1)%choices.length];
       const switcher=page.locator('nav.locale-switch a[hreflang="'+next+'"]');
       assert.ok((await switcher.getAttribute('href')).endsWith(langUrl(next)));
@@ -104,7 +126,7 @@ try {
       await page.keyboard.press('Enter');
       await page.waitForURL(pickerURL);
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
-      console.log(lang+' '+width+'px: all 4 tiers, budget warning, keyboard focus, '+next+' link and expected picker route verified');
+      console.log(lang+' '+width+'px: all 4 tiers, budget warning, keyboard focus, '+next+' link, localized directory and expected picker route verified');
     }
     assert.deepEqual(remote,[]);
     await context.close();

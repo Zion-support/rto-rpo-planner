@@ -38,6 +38,8 @@ export function render(lang) {
   const c = copy[lang];
   const anchor = (index, label, attrs='', href=originalLinks[index]) => '<a href="' + e(href) + '"' + attrs + '>' + e(label) + '</a>';
   const labeledOriginal = index => anchor(index, c.links[index - 2]);
+  const directory = anchor(17, c.links[15], ' hreflang="' + lang + '"',
+    originalLinks[17] + 'directory-' + (lang === 'pt-BR' ? 'pt' : lang) + '.html');
   const relatedGreen = index => lang === 'en' ? labeledOriginal(index) :
     anchor(index, c.links[index - 2], ' hreflang="' + lang + '"', originalLinks[index] + filename(lang));
   const localeNav = choices.map(other => '<a lang="' + other + '" hreflang="' + other +
@@ -66,7 +68,7 @@ export function render(lang) {
     [2,3,4,5,6,7,8,9].map(index => '<li>' + (index === 6 ? relatedGreen(index) : labeledOriginal(index)) + '</li>').join('') +
     '</ul>\n<p>' + e(c.contact) + ' ' + labeledOriginal(10) + ' →</p></section>\n<p class="muted">© 2026 Zion Tech Group</p>\n</main>\n' +
     '<footer class="footer"><h2>' + e(c.also) + '</h2><p class="muted">' + e(c.more) + '</p>\n<p>' +
-    [11,12,13,14,15,16,17].map(labeledOriginal).join(' · ') + '</p>\n<p>' +
+    [...[11,12,13,14,15,16].map(labeledOriginal), directory].join(' · ') + '</p>\n<p>' +
     [labeledOriginal(18), labeledOriginal(19), anchor(20, 'ziontechgroup.com')].join(' · ') +
     '</p>\n<p><a class="related-calculator" hreflang="' + lang + '" href="' + relatedCost + '">' + e(c.costLink) +
     '</a></p>\n</footer>\n<script type="application/json" id="planner-copy">' + tiers + '</script>\n</body></html>\n';
