@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { chromium } from 'playwright';
+import { choices, filename } from '../scripts/render.mjs';
+
+const paths = new Map([['/rto-rpo-planner/','index.html'],
+  ...choices.slice(1).map(lang=>['/rto-rpo-planner/'+filename(lang), filename(lang)]),
+  ...['planner.css','planner.mjs'].map(name=>['/rto-rpo-planner/assets/'+name,'assets/'+name])]);
+const server = createServer(async (req,res) => {
+  const file=paths.get(req.url);
+  if (!file) { res.writeHead(404).end(); return; }
+  const mime=file.endsWith('.mjs')?'text/javascript':file.endsWith('.css')?'text/css':'text/html';
+  res.writeHead(200, {'content-type':mime+'; charset=utf-8'});
+  res.end(await readFile(new URL('../'+file, import.meta.url)));
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const origin='http://127.0.0.1:'+server.address().port;
+const local=lang=>origin+'/rto-rpo-planner/'+(lang==='en'?'':filename(lang))+'#planner-title';
+const browser = await chromium.launch({headless:true});
+try {
+  for(const width of [390,1366]) {
+    const context=await browser.newContext({viewport:{width,height:780}});
+    const remote=[];
+    await context.route('**/*',route=>{
+      const u=route.request().url();
+      if (u.startsWith(origin+'/')) return route.continue();
+      // Mirrors only the new language links onto this local QA origin.
+      if(u.startsWith('https://ziontechgroup.com/rto-rpo-planner/')) {
+        return route.fulfill({status:302,headers:{location:u.replace('https://ziontechgroup.com',origin)}});
+      }
+      remote.push(u);
+      return route.abort();
+    });
+    const page=await context.newPage();
+    const focus=selector=>page.locator(selector+':focus').waitFor();
+    const langUrl=(locale)=>'/rto-rpo-planner/'+(locale==='en'?'':filename(locale))+'#planner-title';
+    for(const [i,lang] of choices.entries()) {
+      await page.goto('about:blank');
+      const response=await page.goto(local(lang));
+      assert.equal(response.status(),200);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await focus('#planner-title');
+      assert.equal(await page.locator('form').count(),0);
+      assert.equal(await page.locator('#out').isVisible(),false);
+      assert.equal(await page.locator('#rto').inputValue(),'2');
+      assert.equal(await page.locator('#rpo').inputValue(),'2');
+      assert.equal(await page.locator('#b').inputValue(),'2');
+      await page.keyboard.press('Tab');
+      await focus('main > p:first-of-type a');
+      for (const id of ['rto','rpo','b','design']) {
+        await page.keyboard.press('Tab');
+        await focus('#'+id);
+      }
+      await page.keyboard.press('Enter');
+      await focus('#result-title');
+      assert.equal(await page.locator('#out').getAttribute('data-tier'),'3');
+      assert.equal(await page.locator('#budget-warning').isVisible(),false);
+      await page.locator('#rto').selectOption('4');
+      await page.locator('#rpo').selectOption('4');
+      await page.locator('#b').selectOption('1');
+      await page.locator('#design').press('Enter');
+      await focus('#result-title');
+      assert.equal(await page.locator('#out').getAttribute('data-tier'),'1');
+      assert.equal(await page.locator('#budget-warning').isVisible(),true);
+      await page.locator('#b').selectOption('2');
+      await page.locator('#design').press('Space');
+      await focus('#result-title');
+      assert.equal(await page.locator('#budget-warning').isVisible(),false);
+      await page.locator('#rto').selectOption('3');
+      await page.locator('#rpo').selectOption('2');
+      await page.locator('#design').press('Enter');
+      assert.equal(await page.locator('#out').getAttribute('data-tier'),'2');
+      await page.locator('#rto').selectOption('1');
+      await page.locator('#rpo').selectOption('1');
+      await page.locator('#design').press('Enter');
+      assert.equal(await page.locator('#out').getAttribute('data-tier'),'4');
+      assert.equal(await page.locator('.related-calculator').getAttribute('hreflang'),lang);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const next=choices[(i+1)%choices.length];
+      const switcher=page.locator('nav.locale-switch a[hreflang="'+next+'"]');
+      assert.ok((await switcher.getAttribute('href')).endsWith(langUrl(next)));
+      await switcher.press('Enter');
+      await page.waitForURL(local(next));
+      await focus('#planner-title');
+      assert.equal(await page.locator('html').getAttribute('lang'),next);
+      console.log(lang+' '+width+'px: all 4 tiers, budget warning, keyboard focus and '+next+' link verified');
+    }
+    assert.deepEqual(remote,[]);
+    await context.close();
+  }
+} finally { await browser.close(); server.close(); }

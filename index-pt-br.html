@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planejador de recuperação de desastres (RTO/RPO) | Zion Tech Group</title>
+<meta name="description" content="Compare níveis de recuperação de desastres, faixas estimadas de custo e etapas de preparação com metas de RTO e RPO.">
+<link rel="canonical" href="https://ziontechgroup.com/rto-rpo-planner/index-pt-br.html">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/rto-rpo-planner/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/rto-rpo-planner/index-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/rto-rpo-planner/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/rto-rpo-planner/index-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/rto-rpo-planner/index-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/rto-rpo-planner/">
+<link rel="stylesheet" href="./assets/planner.css">
+<script type="module" src="./assets/planner.mjs"></script>
+</head><body>
+<main class="wrap">
+<a href="https://ziontechgroup.com" class="brand">Zion Tech Group</a>
+<nav class="locale-switch" aria-label="Idioma do planejador">
+<a lang="en" hreflang="en" href="https://ziontechgroup.com/rto-rpo-planner/#planner-title">English</a>
+<a lang="pt-BR" hreflang="pt-BR" href="https://ziontechgroup.com/rto-rpo-planner/index-pt-br.html#planner-title" aria-current="page">Português (Brasil)</a>
+<a lang="es" hreflang="es" href="https://ziontechgroup.com/rto-rpo-planner/index-es.html#planner-title">Español</a>
+<a lang="fr" hreflang="fr" href="https://ziontechgroup.com/rto-rpo-planner/index-fr.html#planner-title">Français</a>
+<a lang="de" hreflang="de" href="https://ziontechgroup.com/rto-rpo-planner/index-de.html#planner-title">Deutsch</a>
+</nav>
+<h1 id="planner-title" tabindex="-1">🔄 Planejador de recuperação de desastres (RTO/RPO)</h1>
+<p class="muted">Defina as metas de recuperação para ver um nível ilustrativo de arquitetura, uma faixa de custo e uma lista de etapas de implementação. Ferramenta gratuita da <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p class="muted legal">Apenas para planejamento. Não é garantia de recuperação, acordo de nível de serviço nem cotação. As escolhas ficam neste navegador.</p>
+<label for="rto">Meta de tempo de recuperação (RTO): em quanto tempo o serviço precisa voltar?</label>
+<select id="rto"><option value="4">Minutos (quase imediato)</option><option value="3">Menos de 1 hora</option><option value="2" selected>No mesmo dia (horas)</option><option value="1">Dias</option></select>
+<label for="rpo">Meta de ponto de recuperação (RPO): quanto tempo de dados você pode perder?</label>
+<select id="rpo"><option value="4">Quase zero (replicação síncrona)</option><option value="3">Minutos</option><option value="2" selected>Horas</option><option value="1">Backup diário</option></select>
+<label for="b">Orçamento mensal de infraestrutura (USD)</label>
+<select id="b"><option value="1">Enxuto (abaixo de USD 5.000)</option><option value="2" selected>Moderado (USD 5.000–50.000)</option><option value="3">Empresarial (acima de USD 50.000)</option></select>
+<button type="button" id="design">Estimar o nível de recuperação</button>
+<section id="out" class="r" aria-label="Nível ilustrativo de recuperação" hidden>
+<h2 id="result-title" tabindex="-1"></h2><p id="result-description"></p>
+<p><strong>Faixa de custo:</strong> <span id="result-cost"></span></p>
+<p id="budget-warning" class="warning" hidden>As metas de recuperação superam a faixa de orçamento selecionada. Revise as metas ou o orçamento.</p>
+<h3>Etapas de implementação</h3>
+<ul><li>Defina os níveis de recuperação por serviço.</li><li>Automatize a transferência para o ambiente de contingência quando possível.</li><li>Teste a restauração mensalmente.</li><li>Documente RTO e RPO no catálogo de serviços.</li><li>Revise as metas após cada incidente.</li></ul>
+</section>
+<section class="net"><h2>Rede de apps de IA da Zion</h2>
+<ul><li><a href="https://ziontechgroup.com">Zion Tech Group: site principal</a></li><li><a href="https://ziontechgroup.com/postmortem-generator/">Gerador de análise pós-incidente</a></li><li><a href="https://ziontechgroup.com/incident-runbook/">Gerador de procedimentos de incidentes</a></li><li><a href="https://ziontechgroup.com/slo-calculator/">Calculadora de SLO</a></li><li><a href="https://ziontechgroup.com/green-cloud-picker/">Seletor de nuvem sustentável</a></li><li><a href="https://ziontechgroup.com/ai-vendor-comparator/">Comparador de fornecedores de IA</a></li><li><a href="https://compliance.ziontechgroup.com">Auditor de conformidade de IA</a></li><li><a href="https://ziontechgroup.com/cloud-services/">Serviços de nuvem da Zion</a></li></ul>
+<p>Precisa revisar a resiliência ou planejar a implementação da recuperação? <a href="https://ziontechgroup.com/contact/">Fale com a Zion</a> →</p></section>
+<p class="muted">© 2026 Zion Tech Group</p>
+</main>
+<footer class="footer"><h2>Parte da rede de apps da Zion</h2><p class="muted">Explore mais ferramentas gratuitas de IA e operações de TI:</p>
+<p><a href="https://ziontechgroup.com/zion-ai-quote-builder/">Gerador de cotações com IA</a> · <a href="https://ziontechgroup.com/zion-ai-ticket-triage/">Triagem de chamados com IA</a> · <a href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/">Comparador de peças de reposição</a> · <a href="https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/">Otimizador de atendimento em campo</a> · <a href="https://ziontechgroup.com/zion-ai-rma-tracker/">Controle de devoluções (RMA)</a> · <a href="https://ziontechgroup.com/zion-ai-agent-marketplace/">Marketplace de agentes</a> · <a href="https://ziontechgroup.com/zion-app-network/">Diretório de apps</a></p>
+<p><a href="https://ziontechgroup.com/en/plans/">Planos e preços</a> · <a href="https://ziontechgroup.com/discovery/">Discovery gratuito</a> · <a href="https://ziontechgroup.com/">ziontechgroup.com</a></p>
+<p><a class="related-calculator" hreflang="pt-BR" href="https://ziontechgroup.com/cloud-cost-estimator/index-pt-br.html#estimator-title">Estimar o custo mensal de nuvem (USD)</a></p>
+</footer>
+<script type="application/json" id="planner-copy">{"tiers":[["Nível 1: Ativo-ativo em várias regiões","Replicação síncrona, transferência automática para o ambiente de contingência e exercícios trimestrais de resiliência. O projeto tem como objetivo evitar perda de dados.","Alto: aproximadamente o dobro do gasto de produção."],["Nível 2: Contingência em espera / Pilot Light+","Replicação assíncrona (minutos), capacidade mínima já provisionada e procedimentos automatizáveis de contingência.","Médio: 30–60% acima do gasto de produção."],["Nível 3: Backup e restauração com IaC","Cópias instantâneas frequentes em outra região, reconstrução com infraestrutura como código (IaC) e testes documentados de restauração.","Baixo: 10–25% acima do gasto de produção."],["Nível 4: Backups programados","Backups diários e restauração manual. Adequado apenas para ferramentas internas não críticas.","Mínimo."]]}</script>
+</body></html>

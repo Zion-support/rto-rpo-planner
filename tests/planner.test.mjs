@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
+import fs from 'node:fs';
+import { choices, filename, originalLinks, route } from '../scripts/render.mjs';
+import { planFor } from '../assets/planner.mjs';
+
+// Exact historical inline code from `1527ee2626d8fca29271272f0fd6fb0a10331d06:index.html`.
+const baselineScript = "function plan(){const g=id=>+document.getElementById(id).value;const score=g('rto')+g('rpo');let tier,desc,cost;if(score>=7){tier='Tier 1 — Active/Active Multi-Region';desc='Synchronous replication, automatic failover, chaos-tested quarterly. Zero-data-loss posture.';cost='High: roughly 2× production spend.'}else if(score>=5){tier='Tier 2 — Warm Standby / Pilot Light+';desc='Async replication (minutes), pre-provisioned minimal capacity, scripted failover runbooks.';cost='Medium: +30–60% over production.'}else if(score>=3){tier='Tier 3 — Backup & Restore with IaC';desc='Frequent snapshots to a second region, infrastructure-as-code rebuild, documented restore drills.';cost='Low: +10–25% over production.'}else{tier='Tier 4 — Scheduled Backups';desc='Daily backups, manual restore. Acceptable only for non-critical internal tools.';cost='Minimal.'}const warn=(score>=7&&g('b')===1)?'<p style=\"color:#f87171\">⚠️ Your targets exceed your budget class — consider relaxing RTO/RPO or increasing budget.</p>':'';const o=document.getElementById('out');o.style.display='block';o.innerHTML=`<h3 style=\"color:#f0abfc\">${tier}</h3><p>${desc}</p><p><b>Cost class:</b> ${cost}</p>${warn}<p style=\"color:#aab6d0\">Checklist: define per-service tiers · automate failover where possible · test restores monthly · document RTO/RPO in service catalog · review after every incident.</p>`;}";
+
+test('exhaustive legacy parity: 4 RTO × 4 RPO × 3 budgets', () => {
+  let checked = 0;
+  for (const rto of [1,2,3,4]) for (const rpo of [1,2,3,4]) for (const b of [1,2,3]) {
+    const controls = {rto:{value:rto},rpo:{value:rpo},b:{value:b},out:{style:{},innerHTML:''}};
+    runInNewContext(baselineScript+'\nplan()', {document:{getElementById:id=>controls[id]}});
+    const old = {tier:Number(controls.out.innerHTML.match(/>Tier ([1-4]) /)?.[1]),
+      warning:controls.out.innerHTML.includes('Your targets exceed your budget class')};
+    assert.deepEqual(planFor(rto,rpo,b),old,JSON.stringify([rto,rpo,b]));
+    checked++;
+  }
+  assert.equal(checked,48);
+});
+
+test('all rendered locales preserve the 21 existing URLs, 11 options and native focus', () => {
+  for (const lang of choices) {
+    const html = fs.readFileSync(new URL('../'+filename(lang), import.meta.url),'utf8');
+    assert.ok(html.includes('<html lang="'+lang+'">'));
+    assert.ok(html.includes('rel="canonical" href="'+route(lang)+'"'));
+    assert.deepEqual([...html.matchAll(/<a href="([^"]+)"/g)].map(x=>x[1]),originalLinks);
+    assert.ok(html.includes('<h1 id="planner-title" tabindex="-1">'));
+    for(const field of ['rto','rpo','b']) assert.ok(html.includes('<label for="'+field+'">'));
+    assert.equal([...html.matchAll(/<option value=/g)].length,11);
+    for(const [id,values] of [['rto',[4,3,2,1]],['rpo',[4,3,2,1]],['b',[1,2,3]]]) {
+      const content=html.split('<select id="'+id+'">')[1].split('</select>')[0];
+      const options=[...content.matchAll(/<option value="([1-4])"( selected)?>/g)];
+      assert.deepEqual(options.map(x=>+x[1]),values);
+      assert.deepEqual(options.filter(x=>x[2]).map(x=>+x[1]),[2]);
+    }
+    for (const other of choices) assert.ok(html.includes('hreflang="'+other+'" href="'+route(other)+'#planner-title"'));
+    assert.equal([...html.matchAll(/rel="alternate" hreflang=/g)].length,6);
+    assert.equal([...html.matchAll(/aria-current="page"/g)].length,1);
+    assert.doesNotMatch(html,/<form\b|<iframe\b|<script src="https?|<script type="module" src="https?/i);
+    const tiers = JSON.parse(html.match(/<script type="application\/json" id="planner-copy">(.*?)<\/script>/)[1]).tiers;
+    const costs=tiers.map(row=>row[2]);
+    assert.equal(costs.length,4);
+    assert.match(costs[1],/30–60 ?%/);
+    assert.match(costs[2],/10–25 ?%/);
+  }
+});

@@ -1,0 +1,462 @@
+{
+  "en": {
+    "language": "English",
+    "title": "RTO/RPO Disaster Recovery Planner",
+    "meta": "Compare disaster recovery tiers, estimated cost classes and preparation steps using RTO and RPO targets.",
+    "intro": "Choose recovery targets to see an illustrative architecture tier, cost class and implementation checklist.",
+    "note": "For planning only. This is not a recovery guarantee, service level agreement or quote. Selections stay in this browser.",
+    "switcher": "Planner language",
+    "labels": [
+      "Recovery time objective (RTO): how quickly must the service return?",
+      "Recovery point objective (RPO): how much data loss can you tolerate?",
+      "Monthly infrastructure budget (USD)"
+    ],
+    "options": [
+      [
+        "Minutes (near-zero)",
+        "Under 1 hour",
+        "Same day (hours)",
+        "Days"
+      ],
+      [
+        "Near-zero (synchronous replication)",
+        "Minutes",
+        "Hours",
+        "Daily backup"
+      ],
+      [
+        "Lean (under USD 5,000)",
+        "Moderate (USD 5,000–50,000)",
+        "Enterprise (over USD 50,000)"
+      ]
+    ],
+    "action": "Design my DR tier",
+    "result": "Illustrative recovery tier",
+    "costLabel": "Cost class",
+    "warning": "Your recovery targets exceed the selected budget class. Review the targets or the budget.",
+    "list": "Implementation checklist",
+    "steps": [
+      "Define recovery tiers for each service.",
+      "Automate failover where possible.",
+      "Test restores monthly.",
+      "Document RTO and RPO in the service catalog.",
+      "Review the targets after each incident."
+    ],
+    "tiers": [
+      [
+        "Tier 1: Active-active across regions",
+        "Synchronous replication, automatic failover and quarterly resilience exercises. The design targets no data loss.",
+        "High: approximately twice production spending."
+      ],
+      [
+        "Tier 2: Warm standby / Pilot Light+",
+        "Asynchronous replication (minutes), minimum capacity already provisioned, and scripted failover procedures.",
+        "Medium: 30–60% above production spending."
+      ],
+      [
+        "Tier 3: Backup and restore with IaC",
+        "Frequent snapshots in a second region, rebuild using infrastructure as code (IaC), and documented restore exercises.",
+        "Low: 10–25% above production spending."
+      ],
+      [
+        "Tier 4: Scheduled backups",
+        "Daily backups and manual restore. Suitable only for non-critical internal tools.",
+        "Minimal."
+      ]
+    ],
+    "network": "Zion AI Apps Network",
+    "also": "Part of the Zion App Network",
+    "more": "Explore more free AI and IT operations tools:",
+    "contact": "Need a resilience review or a recovery implementation plan?",
+    "costLink": "Estimate monthly cloud costs (USD)",
+    "links": [
+      "Zion Tech Group: main site",
+      "Postmortem Generator",
+      "Incident Runbook Generator",
+      "SLO Calculator",
+      "Green Cloud Picker",
+      "AI Vendor Comparator",
+      "AI Compliance Auditor",
+      "Zion Cloud Services",
+      "Talk to Zion",
+      "AI Quote Builder",
+      "AI Ticket Triage",
+      "Spare Parts Matcher",
+      "Field Dispatch Optimizer",
+      "RMA Tracker",
+      "Agent Marketplace",
+      "Apps Directory",
+      "Plans and pricing",
+      "Free Discovery"
+    ],
+    "attribution": "Free tool by"
+  },
+  "pt-BR": {
+    "language": "Português (Brasil)",
+    "title": "Planejador de recuperação de desastres (RTO/RPO)",
+    "meta": "Compare níveis de recuperação de desastres, faixas estimadas de custo e etapas de preparação com metas de RTO e RPO.",
+    "intro": "Defina as metas de recuperação para ver um nível ilustrativo de arquitetura, uma faixa de custo e uma lista de etapas de implementação.",
+    "note": "Apenas para planejamento. Não é garantia de recuperação, acordo de nível de serviço nem cotação. As escolhas ficam neste navegador.",
+    "switcher": "Idioma do planejador",
+    "labels": [
+      "Meta de tempo de recuperação (RTO): em quanto tempo o serviço precisa voltar?",
+      "Meta de ponto de recuperação (RPO): quanto tempo de dados você pode perder?",
+      "Orçamento mensal de infraestrutura (USD)"
+    ],
+    "options": [
+      [
+        "Minutos (quase imediato)",
+        "Menos de 1 hora",
+        "No mesmo dia (horas)",
+        "Dias"
+      ],
+      [
+        "Quase zero (replicação síncrona)",
+        "Minutos",
+        "Horas",
+        "Backup diário"
+      ],
+      [
+        "Enxuto (abaixo de USD 5.000)",
+        "Moderado (USD 5.000–50.000)",
+        "Empresarial (acima de USD 50.000)"
+      ]
+    ],
+    "action": "Estimar o nível de recuperação",
+    "result": "Nível ilustrativo de recuperação",
+    "costLabel": "Faixa de custo",
+    "warning": "As metas de recuperação superam a faixa de orçamento selecionada. Revise as metas ou o orçamento.",
+    "list": "Etapas de implementação",
+    "steps": [
+      "Defina os níveis de recuperação por serviço.",
+      "Automatize a transferência para o ambiente de contingência quando possível.",
+      "Teste a restauração mensalmente.",
+      "Documente RTO e RPO no catálogo de serviços.",
+      "Revise as metas após cada incidente."
+    ],
+    "tiers": [
+      [
+        "Nível 1: Ativo-ativo em várias regiões",
+        "Replicação síncrona, transferência automática para o ambiente de contingência e exercícios trimestrais de resiliência. O projeto tem como objetivo evitar perda de dados.",
+        "Alto: aproximadamente o dobro do gasto de produção."
+      ],
+      [
+        "Nível 2: Contingência em espera / Pilot Light+",
+        "Replicação assíncrona (minutos), capacidade mínima já provisionada e procedimentos automatizáveis de contingência.",
+        "Médio: 30–60% acima do gasto de produção."
+      ],
+      [
+        "Nível 3: Backup e restauração com IaC",
+        "Cópias instantâneas frequentes em outra região, reconstrução com infraestrutura como código (IaC) e testes documentados de restauração.",
+        "Baixo: 10–25% acima do gasto de produção."
+      ],
+      [
+        "Nível 4: Backups programados",
+        "Backups diários e restauração manual. Adequado apenas para ferramentas internas não críticas.",
+        "Mínimo."
+      ]
+    ],
+    "network": "Rede de apps de IA da Zion",
+    "also": "Parte da rede de apps da Zion",
+    "more": "Explore mais ferramentas gratuitas de IA e operações de TI:",
+    "contact": "Precisa revisar a resiliência ou planejar a implementação da recuperação?",
+    "costLink": "Estimar o custo mensal de nuvem (USD)",
+    "links": [
+      "Zion Tech Group: site principal",
+      "Gerador de análise pós-incidente",
+      "Gerador de procedimentos de incidentes",
+      "Calculadora de SLO",
+      "Seletor de nuvem sustentável",
+      "Comparador de fornecedores de IA",
+      "Auditor de conformidade de IA",
+      "Serviços de nuvem da Zion",
+      "Fale com a Zion",
+      "Gerador de cotações com IA",
+      "Triagem de chamados com IA",
+      "Comparador de peças de reposição",
+      "Otimizador de atendimento em campo",
+      "Controle de devoluções (RMA)",
+      "Marketplace de agentes",
+      "Diretório de apps",
+      "Planos e preços",
+      "Discovery gratuito"
+    ],
+    "attribution": "Ferramenta gratuita da"
+  },
+  "es": {
+    "language": "Español",
+    "title": "Planificador de recuperación ante desastres (RTO/RPO)",
+    "meta": "Compara niveles de recuperación ante desastres, franjas de coste y pasos de preparación con objetivos RTO y RPO.",
+    "intro": "Elige tus objetivos de recuperación para ver un nivel orientativo de arquitectura, una franja de coste y una lista de pasos de implementación.",
+    "note": "Solo para planificación. No constituye una garantía de recuperación, un acuerdo de nivel de servicio ni una cotización. Las selecciones quedan en este navegador.",
+    "switcher": "Idioma del planificador",
+    "labels": [
+      "Objetivo de tiempo de recuperación (RTO): ¿cuándo debe volver el servicio?",
+      "Objetivo de punto de recuperación (RPO): ¿cuánto tiempo de datos puedes perder?",
+      "Presupuesto mensual de infraestructura (USD)"
+    ],
+    "options": [
+      [
+        "Minutos (casi inmediato)",
+        "Menos de 1 hora",
+        "El mismo día (horas)",
+        "Días"
+      ],
+      [
+        "Casi cero (replicación síncrona)",
+        "Minutos",
+        "Horas",
+        "Copia de seguridad diaria"
+      ],
+      [
+        "Ajustado (menos de 5.000 USD)",
+        "Moderado (5.000–50.000 USD)",
+        "Empresarial (más de 50.000 USD)"
+      ]
+    ],
+    "action": "Estimar el nivel de recuperación",
+    "result": "Nivel orientativo de recuperación",
+    "costLabel": "Franja de coste",
+    "warning": "Los objetivos de recuperación superan la franja de presupuesto seleccionada. Revisa los objetivos o el presupuesto.",
+    "list": "Pasos de implementación",
+    "steps": [
+      "Define niveles de recuperación por servicio.",
+      "Automatiza la conmutación por error cuando sea posible.",
+      "Prueba las restauraciones cada mes.",
+      "Documenta RTO y RPO en el catálogo de servicios.",
+      "Revisa los objetivos después de cada incidente."
+    ],
+    "tiers": [
+      [
+        "Nivel 1: Activo-activo en varias regiones",
+        "Replicación síncrona, conmutación automática por error y ejercicios trimestrales de resiliencia. El diseño aspira a evitar la pérdida de datos.",
+        "Alto: aproximadamente el doble del gasto de producción."
+      ],
+      [
+        "Nivel 2: Espera activa / Pilot Light+",
+        "Replicación asíncrona (minutos), capacidad mínima previamente aprovisionada y procedimientos de conmutación mediante scripts.",
+        "Medio: 30–60% por encima del gasto de producción."
+      ],
+      [
+        "Nivel 3: Copia y restauración con IaC",
+        "Instantáneas frecuentes en otra región, reconstrucción con infraestructura como código (IaC) y pruebas documentadas de restauración.",
+        "Bajo: 10–25% por encima del gasto de producción."
+      ],
+      [
+        "Nivel 4: Copias de seguridad programadas",
+        "Copias diarias y restauración manual. Solo apto para herramientas internas no críticas.",
+        "Mínimo."
+      ]
+    ],
+    "network": "Red de aplicaciones de IA de Zion",
+    "also": "Parte de la red de aplicaciones de Zion",
+    "more": "Explora más herramientas gratuitas de IA y operaciones de TI:",
+    "contact": "¿Necesitas revisar la resiliencia o planificar la puesta en marcha de la recuperación?",
+    "costLink": "Estimar el coste mensual de la nube (USD)",
+    "links": [
+      "Zion Tech Group: sitio principal",
+      "Generador de análisis posincidente",
+      "Generador de procedimientos de incidentes",
+      "Calculadora de SLO",
+      "Selector de nube sostenible",
+      "Comparador de proveedores de IA",
+      "Auditor de cumplimiento de IA",
+      "Servicios en la nube de Zion",
+      "Contactar con Zion",
+      "Generador de cotizaciones con IA",
+      "Clasificación de incidencias con IA",
+      "Comparador de repuestos",
+      "Optimizador de servicios en campo",
+      "Seguimiento de devoluciones (RMA)",
+      "Mercado de agentes",
+      "Directorio de aplicaciones",
+      "Planes y precios",
+      "Discovery gratuito"
+    ],
+    "attribution": "Herramienta gratuita de"
+  },
+  "fr": {
+    "language": "Français",
+    "title": "Planificateur de reprise après sinistre (RTO/RPO)",
+    "meta": "Comparez des niveaux de reprise après sinistre, des catégories de coût et des étapes de préparation à partir d’objectifs RTO et RPO.",
+    "intro": "Choisissez vos objectifs de reprise pour obtenir un niveau d’architecture indicatif, une catégorie de coût et des étapes de mise en œuvre.",
+    "note": "Outil de planification uniquement. Il ne constitue ni une garantie de reprise, ni un accord de niveau de service, ni un devis. Les sélections restent dans ce navigateur.",
+    "switcher": "Langue du planificateur",
+    "labels": [
+      "Objectif de délai de reprise (RTO) : sous quel délai le service doit-il revenir ?",
+      "Objectif de point de reprise (RPO) : quelle période de données pouvez-vous perdre ?",
+      "Budget mensuel d’infrastructure (USD)"
+    ],
+    "options": [
+      [
+        "Quelques minutes (quasi immédiat)",
+        "Moins d’une heure",
+        "Le jour même (quelques heures)",
+        "Plusieurs jours"
+      ],
+      [
+        "Quasi nul (réplication synchrone)",
+        "Quelques minutes",
+        "Quelques heures",
+        "Sauvegarde quotidienne"
+      ],
+      [
+        "Limité (moins de 5 000 USD)",
+        "Modéré (5 000–50 000 USD)",
+        "Entreprise (plus de 50 000 USD)"
+      ]
+    ],
+    "action": "Estimer le niveau de reprise",
+    "result": "Niveau de reprise indicatif",
+    "costLabel": "Catégorie de coût",
+    "warning": "Les objectifs de reprise dépassent la catégorie budgétaire sélectionnée. Revoyez les objectifs ou le budget.",
+    "list": "Étapes de mise en œuvre",
+    "steps": [
+      "Définissez les niveaux de reprise par service.",
+      "Automatisez le basculement si possible.",
+      "Testez les restaurations chaque mois.",
+      "Documentez les RTO et RPO dans le catalogue de services.",
+      "Réexaminez les objectifs après chaque incident."
+    ],
+    "tiers": [
+      [
+        "Niveau 1 : Actif-actif multirégion",
+        "Réplication synchrone, basculement automatique et exercices de résilience trimestriels. La conception vise à éviter toute perte de données.",
+        "Élevé : environ deux fois les dépenses de production."
+      ],
+      [
+        "Niveau 2 : Secours préconfiguré / Pilot Light+",
+        "Réplication asynchrone (quelques minutes), capacité minimale déjà provisionnée et procédures de basculement automatisables.",
+        "Moyen : 30–60 % de plus que les dépenses de production."
+      ],
+      [
+        "Niveau 3 : Sauvegarde et restauration avec IaC",
+        "Instantanés fréquents dans une deuxième région, reconstruction par infrastructure en tant que code (IaC) et exercices de restauration documentés.",
+        "Faible : 10–25 % de plus que les dépenses de production."
+      ],
+      [
+        "Niveau 4 : Sauvegardes planifiées",
+        "Sauvegardes quotidiennes et restauration manuelle. Réservé aux outils internes non critiques.",
+        "Minimal."
+      ]
+    ],
+    "network": "Réseau d’applications IA Zion",
+    "also": "Une application du réseau Zion",
+    "more": "Découvrez d’autres outils gratuits pour l’IA et les opérations informatiques :",
+    "contact": "Besoin d’évaluer la résilience ou de planifier la mise en œuvre de la reprise ?",
+    "costLink": "Estimer le coût mensuel du cloud (USD)",
+    "links": [
+      "Zion Tech Group : site principal",
+      "Générateur de bilan d’incident",
+      "Générateur de procédures d’incident",
+      "Calculateur de SLO",
+      "Sélecteur de cloud à moindre empreinte",
+      "Comparateur de fournisseurs d’IA",
+      "Auditeur de conformité IA",
+      "Services cloud de Zion",
+      "Contacter Zion",
+      "Générateur de devis IA",
+      "Tri des tickets par IA",
+      "Comparateur de pièces de rechange",
+      "Optimiseur des interventions",
+      "Suivi des retours (RMA)",
+      "Place de marché des agents",
+      "Répertoire des applications",
+      "Offres et tarifs",
+      "Discovery gratuit"
+    ],
+    "attribution": "Outil gratuit de"
+  },
+  "de": {
+    "language": "Deutsch",
+    "title": "Notfallwiederherstellung planen (RTO/RPO)",
+    "meta": "Vergleichen Sie Wiederherstellungsstufen, geschätzte Kostenklassen und Vorbereitungsschritte anhand von RTO- und RPO-Zielen.",
+    "intro": "Wählen Sie Wiederherstellungsziele aus. Sie erhalten eine beispielhafte Architekturstufe, eine Kostenklasse und Schritte zur Umsetzung.",
+    "note": "Nur zur Planung. Dies ist weder eine Wiederherstellungsgarantie noch eine Service-Level-Vereinbarung oder ein Angebot. Die Auswahl bleibt in diesem Browser.",
+    "switcher": "Sprache des Planers",
+    "labels": [
+      "Ziel für die Wiederherstellungszeit (RTO): Wann muss der Dienst wieder verfügbar sein?",
+      "Ziel für den Wiederherstellungspunkt (RPO): Welcher Zeitraum an Daten darf verloren gehen?",
+      "Monatliches Infrastrukturbudget (USD)"
+    ],
+    "options": [
+      [
+        "Wenige Minuten (fast sofort)",
+        "Unter einer Stunde",
+        "Am selben Tag (Stunden)",
+        "Tage"
+      ],
+      [
+        "Nahe null (synchrone Replikation)",
+        "Wenige Minuten",
+        "Stunden",
+        "Tägliche Sicherung"
+      ],
+      [
+        "Knapp (unter 5.000 USD)",
+        "Mittel (5.000–50.000 USD)",
+        "Unternehmen (über 50.000 USD)"
+      ]
+    ],
+    "action": "Wiederherstellungsstufe ermitteln",
+    "result": "Beispielhafte Wiederherstellungsstufe",
+    "costLabel": "Kostenklasse",
+    "warning": "Die Wiederherstellungsziele überschreiten die gewählte Budgetklasse. Prüfen Sie die Ziele oder das Budget erneut.",
+    "list": "Schritte zur Umsetzung",
+    "steps": [
+      "Definieren Sie Wiederherstellungsstufen pro Dienst.",
+      "Automatisieren Sie das Umschalten auf Ersatzsysteme, wo möglich.",
+      "Testen Sie Wiederherstellungen monatlich.",
+      "Dokumentieren Sie RTO und RPO im Servicekatalog.",
+      "Prüfen Sie die Ziele nach jedem Vorfall."
+    ],
+    "tiers": [
+      [
+        "Stufe 1: Aktiv-aktiv über mehrere Regionen",
+        "Synchrone Replikation, automatisches Umschalten und vierteljährliche Resilienzübungen. Das Ziel des Entwurfs ist, Datenverlust zu vermeiden.",
+        "Hoch: etwa das Doppelte der Produktionsausgaben."
+      ],
+      [
+        "Stufe 2: Vorbereiteter Ersatzbetrieb / Pilot Light+",
+        "Asynchrone Replikation (Minuten), bereits bereitgestellte Mindestkapazität und Skripte für das Umschalten.",
+        "Mittel: 30–60 % über den Produktionsausgaben."
+      ],
+      [
+        "Stufe 3: Sicherung und Wiederherstellung mit IaC",
+        "Häufige Snapshots in einer zweiten Region, Wiederaufbau mit Infrastructure as Code (IaC) und dokumentierte Wiederherstellungsübungen.",
+        "Niedrig: 10–25 % über den Produktionsausgaben."
+      ],
+      [
+        "Stufe 4: Zeitgesteuerte Sicherungen",
+        "Tägliche Sicherungen und manuelle Wiederherstellung. Nur für unkritische interne Werkzeuge geeignet.",
+        "Minimal."
+      ]
+    ],
+    "network": "Zion-Netzwerk für KI-Apps",
+    "also": "Teil des Zion-App-Netzwerks",
+    "more": "Weitere kostenlose Werkzeuge für KI und IT-Betrieb:",
+    "contact": "Benötigen Sie eine Resilienzprüfung oder einen Umsetzungsplan für die Wiederherstellung?",
+    "costLink": "Monatliche Cloud-Kosten schätzen (USD)",
+    "links": [
+      "Zion Tech Group: Hauptseite",
+      "Generator für Vorfallsnachbesprechungen",
+      "Generator für Vorfallsabläufe",
+      "SLO-Rechner",
+      "Auswahlhilfe für nachhaltige Cloud-Regionen",
+      "Vergleich von KI-Anbietern",
+      "Prüfung der KI-Compliance",
+      "Cloud-Dienste von Zion",
+      "Zion kontaktieren",
+      "KI-Angebotsgenerator",
+      "KI-Triage für Tickets",
+      "Ersatzteilvergleich",
+      "Optimierung von Außendiensteinsätzen",
+      "Retourenverfolgung (RMA)",
+      "Agenten-Marktplatz",
+      "App-Verzeichnis",
+      "Tarife und Preise",
+      "Kostenloses Discovery"
+    ],
+    "attribution": "Kostenloses Werkzeug von"
+  }
+}
