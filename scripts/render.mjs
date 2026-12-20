@@ -36,8 +36,10 @@ const optionValues = [[4, 3, 2, 1], [4, 3, 2, 1], [1, 2, 3]];
 
 export function render(lang) {
   const c = copy[lang];
-  const anchor = (index, label, attrs='') => '<a href="' + e(originalLinks[index]) + '"' + attrs + '>' + e(label) + '</a>';
+  const anchor = (index, label, attrs='', href=originalLinks[index]) => '<a href="' + e(href) + '"' + attrs + '>' + e(label) + '</a>';
   const labeledOriginal = index => anchor(index, c.links[index - 2]);
+  const relatedGreen = index => lang === 'en' ? labeledOriginal(index) :
+    anchor(index, c.links[index - 2], ' hreflang="' + lang + '"', originalLinks[index] + filename(lang));
   const localeNav = choices.map(other => '<a lang="' + other + '" hreflang="' + other +
     '" href="' + route(other) + '#planner-title"' + (lang === other ? ' aria-current="page"' : '') +
     '>' + e(copy[other].language) + '</a>').join('\n');
@@ -61,7 +63,7 @@ export function render(lang) {
     '<p id="budget-warning" class="warning" hidden>' + e(c.warning) + '</p>\n<h3>' + e(c.list) + '</h3>\n<ul>' +
     c.steps.map(text => '<li>' + e(text) + '</li>').join('') + '</ul>\n</section>\n' +
     '<section class="net"><h2>' + e(c.network) + '</h2>\n<ul>' +
-    [2,3,4,5,6,7,8,9].map(index => '<li>' + labeledOriginal(index) + '</li>').join('') +
+    [2,3,4,5,6,7,8,9].map(index => '<li>' + (index === 6 ? relatedGreen(index) : labeledOriginal(index)) + '</li>').join('') +
     '</ul>\n<p>' + e(c.contact) + ' ' + labeledOriginal(10) + ' →</p></section>\n<p class="muted">© 2026 Zion Tech Group</p>\n</main>\n' +
     '<footer class="footer"><h2>' + e(c.also) + '</h2><p class="muted">' + e(c.more) + '</p>\n<p>' +
     [11,12,13,14,15,16,17].map(labeledOriginal).join(' · ') + '</p>\n<p>' +

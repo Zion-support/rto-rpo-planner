@@ -17,6 +17,9 @@ const server = createServer(async (req,res) => {
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const local=lang=>origin+'/rto-rpo-planner/'+(lang==='en'?'':filename(lang))+'#planner-title';
+const green = 'https://ziontechgroup.com/green-cloud-picker/';
+const greenPaths = {en:'', 'pt-BR':'index-pt-br.html',es:'index-es.html',fr:'index-fr.html',de:'index-de.html'};
+const greenLocales = new Map(Object.entries(greenPaths).map(([locale,path])=>[green+path,locale]));
 const browser = await chromium.launch({headless:true});
 try {
   for(const width of [390,1366]) {
@@ -28,6 +31,10 @@ try {
       // Mirrors only the new language links onto this local QA origin.
       if(u.startsWith('https://ziontechgroup.com/rto-rpo-planner/')) {
         return route.fulfill({status:302,headers:{location:u.replace('https://ziontechgroup.com',origin)}});
+      }
+      // Stub only the five separately verified public picker routes; no CI network requests.
+      if(greenLocales.has(u)) {
+        return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+greenLocales.get(u)+'"><title>Picker target</title><h1>Picker target</h1></html>'});
       }
       remote.push(u);
       return route.abort();
@@ -84,7 +91,20 @@ try {
       await page.waitForURL(local(next));
       await focus('#planner-title');
       assert.equal(await page.locator('html').getAttribute('lang'),next);
-      console.log(lang+' '+width+'px: all 4 tiers, budget warning, keyboard focus and '+next+' link verified');
+      await page.goto(local(lang));
+      const network = page.locator('.net ul a');
+      assert.equal(await network.count(),8);
+      await network.nth(3).focus();
+      await page.keyboard.press('Tab');
+      const picker = network.nth(4);
+      assert.equal(await picker.evaluate(a=>document.activeElement===a),true);
+      const pickerURL = green+greenPaths[lang];
+      assert.equal(await picker.getAttribute('href'),pickerURL);
+      assert.equal(await picker.getAttribute('hreflang'),lang==='en'?null:lang);
+      await page.keyboard.press('Enter');
+      await page.waitForURL(pickerURL);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      console.log(lang+' '+width+'px: all 4 tiers, budget warning, keyboard focus, '+next+' link and expected picker route verified');
     }
     assert.deepEqual(remote,[]);
     await context.close();
