@@ -22,6 +22,8 @@ const greenPaths = {en:'', 'pt-BR':'index-pt-br.html',es:'index-es.html',fr:'ind
 const greenLocales = new Map(Object.entries(greenPaths).map(([locale,path])=>[green+path,locale]));
 const directoryPaths = {en:'en', 'pt-BR':'pt', es:'es', fr:'fr', de:'de'};
 const directoryURL = lang => 'https://ziontechgroup.com/zion-app-network/directory-'+directoryPaths[lang]+'.html';
+const recoveryURL = lang => 'https://ziontechgroup.com/zion-app-network/brief/'+directoryPaths[lang]+'/ai-backup-recovery.html';
+const recoveryLocales = new Map(choices.map(lang=>[recoveryURL(lang),lang]));
 const directoryLocales = new Map(choices.map(lang=>[directoryURL(lang),lang]));
 const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
 const discoveryURL = lang => 'https://ziontechgroup.com' + discoveryPaths[lang];
@@ -41,6 +43,10 @@ try {
       // Stub only the five separately verified public picker routes; no CI network requests.
       if(greenLocales.has(u)) {
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+greenLocales.get(u)+'"><title>Picker target</title><h1>Picker target</h1></html>'});
+      }
+      if(recoveryLocales.has(u)) {
+        const lang=recoveryLocales.get(u);
+        return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+lang+'"><title>Recovery guide fixture</title><main><a href="#entry">Guide introduction</a><section id="task-example"><a href="/zion-app-network/cases-'+directoryPaths[lang]+'.html#restore">Recovery task</a><h2>Recovery drill</h2></section></main></html>'});
       }
       if(directoryLocales.has(u)) {
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+directoryLocales.get(u)+'"><title>Directory target</title><h1>Directory target</h1></html>'});
@@ -97,8 +103,14 @@ try {
       assert.equal(await page.locator('#out').getAttribute('data-tier'),'4');
       assert.equal(await page.locator('.related-calculator').getAttribute('hreflang'),lang);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      // Start at native focus after calculation; retain all 15 existing stops before the directory.
+      // After the new contextual link, retain all 15 existing stops before the directory.
       await focus('#result-title');
+      await page.keyboard.press('Tab');
+      const recoveryLink=page.locator('#recovery-example-link');
+      await focus('#recovery-example-link');
+      assert.equal(await recoveryLink.getAttribute('href'),recoveryURL(lang)+'#task-example');
+      assert.equal(await recoveryLink.getAttribute('hreflang'),lang);
+      assert.ok((await recoveryLink.innerText()).trim());
       const beforeDirectory = page.locator('.net a, footer > p:nth-of-type(2) a:not([hreflang])');
       assert.equal(await beforeDirectory.count(),15);
       for (const link of await beforeDirectory.all()) {
@@ -147,6 +159,18 @@ try {
       await page.keyboard.press('Enter');
       await page.waitForURL(discoveryURL(lang));
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.goto(local(lang));
+      await page.locator('#design').press('Enter');
+      await focus('#result-title');
+      await page.keyboard.press('Tab');
+      await focus('#recovery-example-link');
+      await Promise.all([page.waitForURL(recoveryURL(lang)+'#task-example'),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('#task-example').count(),1);
+      // The public section itself is not focusable; Tab starts inside its native fragment.
+      await page.keyboard.press('Tab');
+      await focus('#task-example a');
+      console.log(lang+' '+width+'px: worked recovery example and native sequential focus verified');
       console.log(lang+' '+width+'px: all 4 tiers, budget warning, keyboard focus, '+next+' link, localized directory, picker and Discovery verified');
     }
     assert.deepEqual(remote,[]);

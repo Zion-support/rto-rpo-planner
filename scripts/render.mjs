@@ -52,6 +52,7 @@ export function render(lang) {
     c.options[i].map((label, j) => '<option value="' + optionValues[i][j] + '"' + (optionValues[i][j] === defaultOption ? ' selected' : '') +
       '>' + e(label) + '</option>').join('') + '</select>').join('\n');
   const tiers = JSON.stringify({tiers:c.tiers}).replaceAll('<', '\\u003c');
+  const recoveryExample = site + '/zion-app-network/brief/' + (lang === 'pt-BR' ? 'pt' : lang) + '/ai-backup-recovery.html#task-example';
   const relatedCost = site + '/cloud-cost-estimator/' + (lang === 'en' ? '' : 'index-'+lang.toLowerCase()+'.html') + '#estimator-title';
   return '<!doctype html>\n<html lang="'+lang+'"><head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
     '<title>' + e(c.title) + ' | Zion Tech Group</title>\n<meta name="description" content="' + e(c.meta) + '">\n' +
@@ -65,7 +66,8 @@ export function render(lang) {
     '<section id="out" class="r" aria-label="' + e(c.result) + '" hidden>\n<h2 id="result-title" tabindex="-1"></h2>' +
     '<p id="result-description"></p>\n<p><strong>' + e(c.costLabel) + ':</strong> <span id="result-cost"></span></p>\n' +
     '<p id="budget-warning" class="warning" hidden>' + e(c.warning) + '</p>\n<h3>' + e(c.list) + '</h3>\n<ul>' +
-    c.steps.map(text => '<li>' + e(text) + '</li>').join('') + '</ul>\n</section>\n' +
+    c.steps.map(text => '<li>' + e(text) + '</li>').join('') + '</ul>\n' +
+    '<p><a id="recovery-example-link" href="' + recoveryExample + '" hreflang="' + lang + '">' + e(c.recoveryExample) + '</a></p>\n</section>\n' +
     '<section class="net"><h2>' + e(c.network) + '</h2>\n<ul>' +
     [2,3,4,5,6,7,8,9].map(index => '<li>' + (index === 6 ? relatedGreen(index) : labeledOriginal(index)) + '</li>').join('') +
     '</ul>\n<p>' + e(c.contact) + ' ' + labeledOriginal(10) + ' →</p></section>\n<p class="muted">© 2026 Zion Tech Group</p>\n</main>\n' +
