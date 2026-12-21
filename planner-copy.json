@@ -2,6 +2,7 @@
   "en": {
     "language": "English",
     "title": "RTO/RPO Disaster Recovery Planner",
+    "recoveryExample": "Worked recovery drill: measure service restoration time and the data gap separately",
     "meta": "Compare disaster recovery tiers, estimated cost classes and preparation steps using RTO and RPO targets.",
     "intro": "Choose recovery targets to see an illustrative architecture tier, cost class and implementation checklist.",
     "note": "For planning only. This is not a recovery guarantee, service level agreement or quote. Selections stay in this browser.",
@@ -94,6 +95,7 @@
   "pt-BR": {
     "language": "Português (Brasil)",
     "title": "Planejador de recuperação de desastres (RTO/RPO)",
+    "recoveryExample": "Exemplo de teste de recuperação: meça separadamente o tempo de restabelecimento e a lacuna de dados",
     "meta": "Compare níveis de recuperação de desastres, faixas estimadas de custo e etapas de preparação com metas de RTO e RPO.",
     "intro": "Defina as metas de recuperação para ver um nível ilustrativo de arquitetura, uma faixa de custo e uma lista de etapas de implementação.",
     "note": "Apenas para planejamento. Não é garantia de recuperação, acordo de nível de serviço nem cotação. As escolhas ficam neste navegador.",
@@ -186,6 +188,7 @@
   "es": {
     "language": "Español",
     "title": "Planificador de recuperación ante desastres (RTO/RPO)",
+    "recoveryExample": "Ejemplo de prueba de recuperación: mide por separado el tiempo de restablecimiento y la pérdida de datos",
     "meta": "Compara niveles de recuperación ante desastres, franjas de coste y pasos de preparación con objetivos RTO y RPO.",
     "intro": "Elige tus objetivos de recuperación para ver un nivel orientativo de arquitectura, una franja de coste y una lista de pasos de implementación.",
     "note": "Solo para planificación. No constituye una garantía de recuperación, un acuerdo de nivel de servicio ni una cotización. Las selecciones quedan en este navegador.",
@@ -278,6 +281,7 @@
   "fr": {
     "language": "Français",
     "title": "Planificateur de reprise après sinistre (RTO/RPO)",
+    "recoveryExample": "Exemple d’exercice de reprise : mesurer séparément le délai de rétablissement et le manque de données",
     "meta": "Comparez des niveaux de reprise après sinistre, des catégories de coût et des étapes de préparation à partir d’objectifs RTO et RPO.",
     "intro": "Choisissez vos objectifs de reprise pour obtenir un niveau d’architecture indicatif, une catégorie de coût et des étapes de mise en œuvre.",
     "note": "Outil de planification uniquement. Il ne constitue ni une garantie de reprise, ni un accord de niveau de service, ni un devis. Les sélections restent dans ce navigateur.",
@@ -370,6 +374,7 @@
   "de": {
     "language": "Deutsch",
     "title": "Notfallwiederherstellung planen (RTO/RPO)",
+    "recoveryExample": "Beispiel für einen Wiederherstellungstest: Wiederanlaufzeit und Datenlücke getrennt messen",
     "meta": "Vergleichen Sie Wiederherstellungsstufen, geschätzte Kostenklassen und Vorbereitungsschritte anhand von RTO- und RPO-Zielen.",
     "intro": "Wählen Sie Wiederherstellungsziele aus. Sie erhalten eine beispielhafte Architekturstufe, eine Kostenklasse und Schritte zur Umsetzung.",
     "note": "Nur zur Planung. Dies ist weder eine Wiederherstellungsgarantie noch eine Service-Level-Vereinbarung oder ein Angebot. Die Auswahl bleibt in diesem Browser.",
