@@ -28,6 +28,8 @@ const directoryLocales = new Map(choices.map(lang=>[directoryURL(lang),lang]));
 const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
 const discoveryURL = lang => 'https://ziontechgroup.com' + discoveryPaths[lang];
 const discoveryLocales = new Map(choices.map(lang=>[discoveryURL(lang),lang]));
+const plansURL = lang => 'https://ziontechgroup.com' + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
+const plansLocales = new Map([['https://ziontechgroup.com/plans/','pt-BR'],['https://ziontechgroup.com/en/plans/','en']]);
 const browser = await chromium.launch({headless:true});
 try {
   for(const width of [390,1366]) {
@@ -54,6 +56,9 @@ try {
       // Mirror the known locale routes without loading or submitting a Discovery form.
       if(discoveryLocales.has(u)) {
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+discoveryLocales.get(u)+'"><title>Discovery target</title><h1>Discovery target</h1></html>'});
+      }
+      if(plansLocales.has(u)) {
+        return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+plansLocales.get(u)+'"><title>Plans target</title><h1>Plans target</h1></html>'});
       }
       remote.push(u);
       return route.abort();
@@ -148,7 +153,15 @@ try {
       await page.goto(local(lang));
       const footerLinks = page.locator('footer > p:nth-of-type(3) a');
       assert.equal(await footerLinks.count(),3);
-      assert.equal(await footerLinks.nth(0).getAttribute('href'),'https://ziontechgroup.com/en/plans/');
+      const plans = footerLinks.nth(0);
+      assert.equal(await plans.getAttribute('href'),plansURL(lang));
+      assert.equal(await plans.getAttribute('hreflang'),lang==='en'?null:lang==='pt-BR'?'pt-BR':'en');
+      const planLabels = {en:'Plans and pricing','pt-BR':'Planos e preços',es:'Planes y precios (en inglés)',fr:'Offres et tarifs (en anglais)',de:'Tarife und Preise (auf Englisch)'};
+      assert.equal(await plans.innerText(),planLabels[lang]);
+      await plans.press('Enter');
+      await page.waitForURL(plansURL(lang));
+      assert.equal(await page.locator('html').getAttribute('lang'),lang==='pt-BR'?'pt-BR':'en');
+      await page.goto(local(lang));
       assert.equal(await footerLinks.nth(2).getAttribute('href'),'https://ziontechgroup.com/');
       await footerLinks.nth(0).press('Tab');
       await focus('footer a[href="'+discoveryURL(lang)+'"]');
