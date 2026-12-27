@@ -32,6 +32,7 @@ test('all locales keep 21 links in order and preserve 11 options and native focu
     assert.ok(html.includes('rel="canonical" href="'+route(lang)+'"'));
     const destinations = [...originalLinks];
     destinations[6] = green + greenPaths[lang];
+    destinations[18] = lang === 'pt-BR' ? 'https://ziontechgroup.com/plans/' : 'https://ziontechgroup.com/en/plans/';
     destinations[19] = 'https://ziontechgroup.com' + discoveryPaths[lang];
     const suffix = {'en':'en','pt-BR':'pt','es':'es','fr':'fr','de':'de'}[lang];
     destinations[17] = 'https://ziontechgroup.com/zion-app-network/directory-' + suffix + '.html';
@@ -58,5 +59,21 @@ test('all locales keep 21 links in order and preserve 11 options and native focu
     assert.equal(costs.length,4);
     assert.match(costs[1],/30–60 ?%/);
     assert.match(costs[2],/10–25 ?%/);
+  }
+});
+
+test('footer Plans destination language and explicit English fallback', () => {
+  const expected = {
+    en:['/en/plans/', '', 'Plans and pricing'],
+    'pt-BR':['/plans/', ' hreflang="pt-BR"', 'Planos e preços'],
+    es:['/en/plans/', ' hreflang="en"', 'Planes y precios (en inglés)'],
+    fr:['/en/plans/', ' hreflang="en"', 'Offres et tarifs (en anglais)'],
+    de:['/en/plans/', ' hreflang="en"', 'Tarife und Preise (auf Englisch)']
+  };
+  for (const lang of choices) {
+    const html = fs.readFileSync(new URL('../'+filename(lang), import.meta.url),'utf8');
+    const footer = html.split('<footer class="footer">')[1].split('</footer>')[0];
+    const links = [...footer.matchAll(/<a href="https:\/\/ziontechgroup\.com(\/(?:en\/)?plans\/)"([^>]*)>([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(([,href,attrs,label]) => [href,attrs,label]), [expected[lang]], lang);
   }
 });
