@@ -24,6 +24,8 @@ test('exhaustive legacy parity: 4 RTO × 4 RPO × 3 budgets', () => {
 test('all locales keep 21 links in order and preserve 11 options and native focus', () => {
   const green = 'https://ziontechgroup.com/green-cloud-picker/';
   const greenPaths = {en:'', 'pt-BR':'index-pt-br.html',es:'index-es.html',fr:'index-fr.html',de:'index-de.html'};
+  const rma = 'https://ziontechgroup.com/zion-ai-rma-tracker/';
+  assert.equal(originalLinks[15],rma);
   const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
   assert.equal(originalLinks[6],green);
   for (const lang of choices) {
@@ -32,6 +34,7 @@ test('all locales keep 21 links in order and preserve 11 options and native focu
     assert.ok(html.includes('rel="canonical" href="'+route(lang)+'"'));
     const destinations = [...originalLinks];
     destinations[6] = green + greenPaths[lang];
+    destinations[15] = rma + (lang==='en'?'':filename(lang));
     destinations[18] = lang === 'pt-BR' ? 'https://ziontechgroup.com/plans/' : 'https://ziontechgroup.com/en/plans/';
     destinations[19] = 'https://ziontechgroup.com' + discoveryPaths[lang];
     const suffix = {'en':'en','pt-BR':'pt','es':'es','fr':'fr','de':'de'}[lang];
@@ -41,6 +44,8 @@ test('all locales keep 21 links in order and preserve 11 options and native focu
     assert.deepEqual([...html.matchAll(/<a href="([^"]+)"/g)].map(x=>x[1]),destinations);
     const greenTag = [...html.matchAll(/<a href="(https:\/\/ziontechgroup\.com\/green-cloud-picker\/[^"]*)"([^>]*)>/g)];
     assert.deepEqual(greenTag.map(([,href,attrs]) => [href,attrs]), [[destinations[6],lang === 'en' ? '' : ' hreflang="'+lang+'"']]);
+    const rmaTag = [...html.matchAll(/<a href="(https:\/\/ziontechgroup\.com\/zion-ai-rma-tracker\/[^"]*)"([^>]*)>/g)];
+    assert.deepEqual(rmaTag.map(([,href,attrs]) => [href,attrs]), [[destinations[15],lang === 'en' ? '' : ' hreflang="'+lang+'"']]);
     assert.ok(html.includes('<h1 id="planner-title" tabindex="-1">'));
     for(const field of ['rto','rpo','b']) assert.ok(html.includes('<label for="'+field+'">'));
     assert.equal([...html.matchAll(/<option value=/g)].length,11);

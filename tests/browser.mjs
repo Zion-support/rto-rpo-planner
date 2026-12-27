@@ -20,6 +20,8 @@ const local=lang=>origin+'/rto-rpo-planner/'+(lang==='en'?'':filename(lang))+'#p
 const green = 'https://ziontechgroup.com/green-cloud-picker/';
 const greenPaths = {en:'', 'pt-BR':'index-pt-br.html',es:'index-es.html',fr:'index-fr.html',de:'index-de.html'};
 const greenLocales = new Map(Object.entries(greenPaths).map(([locale,path])=>[green+path,locale]));
+const rmaURL = lang => 'https://ziontechgroup.com/zion-ai-rma-tracker/' + (lang==='en'?'':filename(lang));
+const rmaLocales = new Map(choices.map(lang=>[rmaURL(lang),lang]));
 const directoryPaths = {en:'en', 'pt-BR':'pt', es:'es', fr:'fr', de:'de'};
 const directoryURL = lang => 'https://ziontechgroup.com/zion-app-network/directory-'+directoryPaths[lang]+'.html';
 const recoveryURL = lang => 'https://ziontechgroup.com/zion-app-network/brief/'+directoryPaths[lang]+'/ai-backup-recovery.html';
@@ -45,6 +47,9 @@ try {
       // Stub only the five separately verified public picker routes; no CI network requests.
       if(greenLocales.has(u)) {
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+greenLocales.get(u)+'"><title>Picker target</title><h1>Picker target</h1></html>'});
+      }
+      if(rmaLocales.has(u) && route.request().method()==='GET') {
+        return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+rmaLocales.get(u)+'"><head><link rel="canonical" href="'+u+'"></head><title>RMA tracker target</title><h1>RMA tracker target</h1></html>'});
       }
       if(recoveryLocales.has(u)) {
         const lang=recoveryLocales.get(u);
@@ -116,7 +121,7 @@ try {
       assert.equal(await recoveryLink.getAttribute('href'),recoveryURL(lang)+'#task-example');
       assert.equal(await recoveryLink.getAttribute('hreflang'),lang);
       assert.ok((await recoveryLink.innerText()).trim());
-      const beforeDirectory = page.locator('.net a, footer > p:nth-of-type(2) a:not([hreflang])');
+      const beforeDirectory = page.locator('.net a, footer > p:nth-of-type(2) a:not(:last-child)');
       assert.equal(await beforeDirectory.count(),15);
       for (const link of await beforeDirectory.all()) {
         await page.keyboard.press('Tab');
@@ -150,6 +155,19 @@ try {
       await page.keyboard.press('Enter');
       await page.waitForURL(pickerURL);
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      await page.goto(local(lang));
+      const partnerLinks = page.locator('footer > p:nth-of-type(2) a');
+      assert.equal(await partnerLinks.count(),7);
+      const rma = partnerLinks.nth(4);
+      assert.equal(await rma.getAttribute('href'),rmaURL(lang));
+      assert.equal(await rma.getAttribute('hreflang'),lang==='en'?null:lang);
+      await partnerLinks.nth(3).focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await rma.evaluate(a=>document.activeElement===a),true);
+      await Promise.all([page.waitForURL(rmaURL(lang)),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),rmaURL(lang));
+      console.log(lang+' '+width+'px: native RMA tracker link and destination verified');
       await page.goto(local(lang));
       const footerLinks = page.locator('footer > p:nth-of-type(3) a');
       assert.equal(await footerLinks.count(),3);
