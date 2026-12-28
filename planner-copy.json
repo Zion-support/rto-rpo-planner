@@ -91,7 +91,9 @@
       "Free Discovery"
     ],
     "attribution": "Free tool by",
-    "tierRule": "This guide adds two ordinal scores; it does not validate each recovery target separately. For example, a minutes-level RTO with daily backup and a days-level RTO with near-zero RPO both select Tier 2. Verify achievable restoration time and data loss separately in a documented drill. The cost classes are fixed examples, not a budget calculation; the warning appears only for Tier 1 with the lowest budget class. No warning does not establish affordability."
+    "tierRule": "This guide adds two ordinal scores; it does not validate each recovery target separately. For example, a minutes-level RTO with daily backup and a days-level RTO with near-zero RPO both select Tier 2. Verify achievable restoration time and data loss separately in a documented drill. The cost classes are fixed examples, not a budget calculation; the warning appears only for Tier 1 with the lowest budget class. No warning does not establish affordability.",
+    "timelineNote": "Fictional drill: outage at 10:00, process running at 10:08, agreed service acceptance test passes at 10:18. If that test defines restored service, the elapsed recovery time is 18 minutes, not 8. Keep the same time zone and record the outage, restart, test result and reviewer; measure the data gap separately. This planner does not collect evidence or confirm recovery.",
+    "timelineLink": "Work through the incident timeline example"
   },
   "pt-BR": {
     "language": "Português (Brasil)",
@@ -185,7 +187,9 @@
       "Discovery gratuito"
     ],
     "attribution": "Ferramenta gratuita da",
-    "tierRule": "Este guia soma duas pontuações ordinais; não valida cada meta de recuperação separadamente. Por exemplo, RTO de minutos com backup diário e RTO de dias com RPO quase zero selecionam ambos o nível 2. Verifique separadamente o tempo de restauração e a perda de dados alcançáveis em um teste documentado. As faixas de custo são exemplos fixos, não um cálculo de orçamento; o alerta aparece apenas para o nível 1 com a menor faixa de orçamento. A ausência de alerta não comprova viabilidade financeira."
+    "tierRule": "Este guia soma duas pontuações ordinais; não valida cada meta de recuperação separadamente. Por exemplo, RTO de minutos com backup diário e RTO de dias com RPO quase zero selecionam ambos o nível 2. Verifique separadamente o tempo de restauração e a perda de dados alcançáveis em um teste documentado. As faixas de custo são exemplos fixos, não um cálculo de orçamento; o alerta aparece apenas para o nível 1 com a menor faixa de orçamento. A ausência de alerta não comprova viabilidade financeira.",
+    "timelineNote": "Teste fictício: indisponibilidade às 10:00, processo em execução às 10:08 e teste de aceite do serviço acordado aprovado às 10:18. Se esse teste define o serviço restabelecido, o tempo de recuperação decorrido é de 18 minutos, não 8. Use o mesmo fuso horário e registre a indisponibilidade, o reinício, o resultado do teste e o responsável pela revisão; meça a lacuna de dados separadamente. Este planejador não coleta evidências nem confirma a recuperação.",
+    "timelineLink": "Percorrer o exemplo de cronologia do incidente"
   },
   "es": {
     "language": "Español",
@@ -279,7 +283,9 @@
       "Discovery gratuito"
     ],
     "attribution": "Herramienta gratuita de",
-    "tierRule": "Esta guía suma dos puntuaciones ordinales; no valida cada objetivo de recuperación por separado. Por ejemplo, un RTO de minutos con copia de seguridad diaria y un RTO de días con RPO casi cero seleccionan ambos el nivel 2. Verifique por separado el tiempo de restauración y la pérdida de datos alcanzables en una prueba documentada. Las franjas de costo son ejemplos fijos, no un cálculo del presupuesto; la alerta aparece solo para el nivel 1 con la franja presupuestaria más baja. La ausencia de alerta no demuestra viabilidad financiera."
+    "tierRule": "Esta guía suma dos puntuaciones ordinales; no valida cada objetivo de recuperación por separado. Por ejemplo, un RTO de minutos con copia de seguridad diaria y un RTO de días con RPO casi cero seleccionan ambos el nivel 2. Verifique por separado el tiempo de restauración y la pérdida de datos alcanzables en una prueba documentada. Las franjas de costo son ejemplos fijos, no un cálculo del presupuesto; la alerta aparece solo para el nivel 1 con la franja presupuestaria más baja. La ausencia de alerta no demuestra viabilidad financiera.",
+    "timelineNote": "Prueba ficticia: caída a las 10:00, proceso en ejecución a las 10:08 y prueba de aceptación del servicio acordada superada a las 10:18. Si esa prueba define el servicio restablecido, el tiempo de recuperación transcurrido es de 18 minutos, no 8. Utiliza la misma zona horaria y registra la caída, el reinicio, el resultado de la prueba y el responsable de la revisión; mide la pérdida de datos por separado. Este planificador no recopila evidencias ni confirma la recuperación.",
+    "timelineLink": "Revisar el ejemplo de cronología del incidente"
   },
   "fr": {
     "language": "Français",
@@ -373,7 +379,9 @@
       "Discovery gratuit"
     ],
     "attribution": "Outil gratuit de",
-    "tierRule": "Ce guide additionne deux scores ordinaux ; il ne valide pas chaque objectif de reprise séparément. Par exemple, un RTO de quelques minutes avec sauvegarde quotidienne et un RTO de plusieurs jours avec RPO quasi nul sélectionnent tous deux le niveau 2. Vérifiez séparément le délai de restauration et la perte de données réalisables lors d’un exercice documenté. Les catégories de coût sont des exemples fixes, pas un calcul budgétaire ; l’alerte n’apparaît que pour le niveau 1 avec le budget le plus faible. L’absence d’alerte ne prouve pas la faisabilité financière."
+    "tierRule": "Ce guide additionne deux scores ordinaux ; il ne valide pas chaque objectif de reprise séparément. Par exemple, un RTO de quelques minutes avec sauvegarde quotidienne et un RTO de plusieurs jours avec RPO quasi nul sélectionnent tous deux le niveau 2. Vérifiez séparément le délai de restauration et la perte de données réalisables lors d’un exercice documenté. Les catégories de coût sont des exemples fixes, pas un calcul budgétaire ; l’alerte n’apparaît que pour le niveau 1 avec le budget le plus faible. L’absence d’alerte ne prouve pas la faisabilité financière.",
+    "timelineNote": "Exercice fictif : panne à 10:00, processus en cours à 10:08 et test d’acceptation du service convenu réussi à 10:18. Si ce test définit le service rétabli, le délai de reprise écoulé est de 18 minutes, et non 8. Utilisez le même fuseau horaire et consignez la panne, le redémarrage, le résultat du test et la personne chargée de la revue ; mesurez séparément le manque de données. Ce planificateur ne collecte pas de preuves et ne confirme pas la reprise.",
+    "timelineLink": "Parcourir l’exemple de chronologie de l’incident"
   },
   "de": {
     "language": "Deutsch",
@@ -467,6 +475,8 @@
       "Kostenloses Discovery"
     ],
     "attribution": "Kostenloses Werkzeug von",
-    "tierRule": "Dieser Leitfaden addiert zwei ordinale Punktwerte; er prüft nicht jedes Wiederherstellungsziel einzeln. Beispiel: Sowohl ein RTO im Minutenbereich mit täglicher Sicherung als auch ein RTO von Tagen mit einem RPO nahe null führen zu Stufe 2. Prüfen Sie erreichbare Wiederherstellungszeit und Datenverlust getrennt in einem dokumentierten Test. Die Kostenklassen sind feste Beispiele, keine Budgetberechnung; die Warnung erscheint nur bei Stufe 1 und der niedrigsten Budgetklasse. Ohne Warnung ist die Finanzierbarkeit nicht nachgewiesen."
+    "tierRule": "Dieser Leitfaden addiert zwei ordinale Punktwerte; er prüft nicht jedes Wiederherstellungsziel einzeln. Beispiel: Sowohl ein RTO im Minutenbereich mit täglicher Sicherung als auch ein RTO von Tagen mit einem RPO nahe null führen zu Stufe 2. Prüfen Sie erreichbare Wiederherstellungszeit und Datenverlust getrennt in einem dokumentierten Test. Die Kostenklassen sind feste Beispiele, keine Budgetberechnung; die Warnung erscheint nur bei Stufe 1 und der niedrigsten Budgetklasse. Ohne Warnung ist die Finanzierbarkeit nicht nachgewiesen.",
+    "timelineNote": "Fiktiver Test: Ausfall um 10:00 Uhr, Prozess läuft um 10:08 Uhr, vereinbarter Abnahmetest des Dienstes um 10:18 Uhr bestanden. Wenn dieser Test den wiederhergestellten Dienst definiert, beträgt die verstrichene Wiederherstellungszeit 18 Minuten, nicht 8. Verwenden Sie dieselbe Zeitzone und dokumentieren Sie Ausfall, Neustart, Testergebnis und prüfende Person; messen Sie die Datenlücke getrennt. Dieser Planer sammelt keine Nachweise und bestätigt keine Wiederherstellung.",
+    "timelineLink": "Das Beispiel zum Störungsverlauf durchgehen"
   }
 }
