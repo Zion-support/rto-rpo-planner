@@ -34,7 +34,7 @@
     "action": "Design my DR tier",
     "result": "Illustrative recovery tier",
     "costLabel": "Cost class",
-    "warning": "Your recovery targets exceed the selected budget class. Review the targets or the budget.",
+    "warning": "The simplified rule flags a possible budget mismatch for Tier 1 and the lowest budget class. Verify actual costs before deciding.",
     "list": "Implementation checklist",
     "steps": [
       "Define recovery tiers for each service.",
@@ -90,7 +90,8 @@
       "Plans and pricing",
       "Free Discovery"
     ],
-    "attribution": "Free tool by"
+    "attribution": "Free tool by",
+    "tierRule": "This guide adds two ordinal scores; it does not validate each recovery target separately. For example, a minutes-level RTO with daily backup and a days-level RTO with near-zero RPO both select Tier 2. Verify achievable restoration time and data loss separately in a documented drill. The cost classes are fixed examples, not a budget calculation; the warning appears only for Tier 1 with the lowest budget class. No warning does not establish affordability."
   },
   "pt-BR": {
     "language": "Português (Brasil)",
@@ -127,7 +128,7 @@
     "action": "Estimar o nível de recuperação",
     "result": "Nível ilustrativo de recuperação",
     "costLabel": "Faixa de custo",
-    "warning": "As metas de recuperação superam a faixa de orçamento selecionada. Revise as metas ou o orçamento.",
+    "warning": "A regra simplificada sinaliza uma possível incompatibilidade de orçamento entre o nível 1 e a menor faixa de orçamento. Verifique os custos reais antes de decidir.",
     "list": "Etapas de implementação",
     "steps": [
       "Defina os níveis de recuperação por serviço.",
@@ -183,7 +184,8 @@
       "Planos e preços",
       "Discovery gratuito"
     ],
-    "attribution": "Ferramenta gratuita da"
+    "attribution": "Ferramenta gratuita da",
+    "tierRule": "Este guia soma duas pontuações ordinais; não valida cada meta de recuperação separadamente. Por exemplo, RTO de minutos com backup diário e RTO de dias com RPO quase zero selecionam ambos o nível 2. Verifique separadamente o tempo de restauração e a perda de dados alcançáveis em um teste documentado. As faixas de custo são exemplos fixos, não um cálculo de orçamento; o alerta aparece apenas para o nível 1 com a menor faixa de orçamento. A ausência de alerta não comprova viabilidade financeira."
   },
   "es": {
     "language": "Español",
@@ -220,7 +222,7 @@
     "action": "Estimar el nivel de recuperación",
     "result": "Nivel orientativo de recuperación",
     "costLabel": "Franja de coste",
-    "warning": "Los objetivos de recuperación superan la franja de presupuesto seleccionada. Revisa los objetivos o el presupuesto.",
+    "warning": "La regla simplificada señala una posible incompatibilidad presupuestaria entre el nivel 1 y la franja más baja. Verifique los costos reales antes de decidir.",
     "list": "Pasos de implementación",
     "steps": [
       "Define niveles de recuperación por servicio.",
@@ -276,7 +278,8 @@
       "Planes y precios (en inglés)",
       "Discovery gratuito"
     ],
-    "attribution": "Herramienta gratuita de"
+    "attribution": "Herramienta gratuita de",
+    "tierRule": "Esta guía suma dos puntuaciones ordinales; no valida cada objetivo de recuperación por separado. Por ejemplo, un RTO de minutos con copia de seguridad diaria y un RTO de días con RPO casi cero seleccionan ambos el nivel 2. Verifique por separado el tiempo de restauración y la pérdida de datos alcanzables en una prueba documentada. Las franjas de costo son ejemplos fijos, no un cálculo del presupuesto; la alerta aparece solo para el nivel 1 con la franja presupuestaria más baja. La ausencia de alerta no demuestra viabilidad financiera."
   },
   "fr": {
     "language": "Français",
@@ -313,7 +316,7 @@
     "action": "Estimer le niveau de reprise",
     "result": "Niveau de reprise indicatif",
     "costLabel": "Catégorie de coût",
-    "warning": "Les objectifs de reprise dépassent la catégorie budgétaire sélectionnée. Revoyez les objectifs ou le budget.",
+    "warning": "La règle simplifiée signale une possible inadéquation budgétaire entre le niveau 1 et la catégorie budgétaire la plus faible. Vérifiez les coûts réels avant de décider.",
     "list": "Étapes de mise en œuvre",
     "steps": [
       "Définissez les niveaux de reprise par service.",
@@ -369,7 +372,8 @@
       "Offres et tarifs (en anglais)",
       "Discovery gratuit"
     ],
-    "attribution": "Outil gratuit de"
+    "attribution": "Outil gratuit de",
+    "tierRule": "Ce guide additionne deux scores ordinaux ; il ne valide pas chaque objectif de reprise séparément. Par exemple, un RTO de quelques minutes avec sauvegarde quotidienne et un RTO de plusieurs jours avec RPO quasi nul sélectionnent tous deux le niveau 2. Vérifiez séparément le délai de restauration et la perte de données réalisables lors d’un exercice documenté. Les catégories de coût sont des exemples fixes, pas un calcul budgétaire ; l’alerte n’apparaît que pour le niveau 1 avec le budget le plus faible. L’absence d’alerte ne prouve pas la faisabilité financière."
   },
   "de": {
     "language": "Deutsch",
@@ -406,7 +410,7 @@
     "action": "Wiederherstellungsstufe ermitteln",
     "result": "Beispielhafte Wiederherstellungsstufe",
     "costLabel": "Kostenklasse",
-    "warning": "Die Wiederherstellungsziele überschreiten die gewählte Budgetklasse. Prüfen Sie die Ziele oder das Budget erneut.",
+    "warning": "Die vereinfachte Regel weist auf einen möglichen Budgetkonflikt zwischen Stufe 1 und der niedrigsten Budgetklasse hin. Prüfen Sie vor der Entscheidung die tatsächlichen Kosten.",
     "list": "Schritte zur Umsetzung",
     "steps": [
       "Definieren Sie Wiederherstellungsstufen pro Dienst.",
@@ -462,6 +466,7 @@
       "Tarife und Preise (auf Englisch)",
       "Kostenloses Discovery"
     ],
-    "attribution": "Kostenloses Werkzeug von"
+    "attribution": "Kostenloses Werkzeug von",
+    "tierRule": "Dieser Leitfaden addiert zwei ordinale Punktwerte; er prüft nicht jedes Wiederherstellungsziel einzeln. Beispiel: Sowohl ein RTO im Minutenbereich mit täglicher Sicherung als auch ein RTO von Tagen mit einem RPO nahe null führen zu Stufe 2. Prüfen Sie erreichbare Wiederherstellungszeit und Datenverlust getrennt in einem dokumentierten Test. Die Kostenklassen sind feste Beispiele, keine Budgetberechnung; die Warnung erscheint nur bei Stufe 1 und der niedrigsten Budgetklasse. Ohne Warnung ist die Finanzierbarkeit nicht nachgewiesen."
   }
 }

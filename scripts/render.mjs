@@ -68,7 +68,7 @@ export function render(lang) {
     '<nav class="locale-switch" aria-label="' + e(c.switcher) + '">\n' + localeNav + '\n</nav>\n' +
     '<h1 id="planner-title" tabindex="-1">🔄 ' + e(c.title) + '</h1>\n' +
     '<p class="muted">' + e(c.intro) + ' ' + e(c.attribution) + ' ' + anchor(1, 'Zion Tech Group') + '.</p>\n' +
-    '<p class="muted legal">' + e(c.note) + '</p>\n' + selects + '\n<button type="button" id="design">' + e(c.action) + '</button>\n' +
+    '<p class="muted legal">' + e(c.note) + '</p>\n<p class="muted" id="tier-rule-note">' + e(c.tierRule) + '</p>\n' + selects + '\n<button type="button" id="design" aria-describedby="tier-rule-note">' + e(c.action) + '</button>\n' +
     '<section id="out" class="r" aria-label="' + e(c.result) + '" hidden>\n<h2 id="result-title" tabindex="-1"></h2>' +
     '<p id="result-description"></p>\n<p><strong>' + e(c.costLabel) + ':</strong> <span id="result-cost"></span></p>\n' +
     '<p id="budget-warning" class="warning" hidden>' + e(c.warning) + '</p>\n<h3>' + e(c.list) + '</h3>\n<ul>' +

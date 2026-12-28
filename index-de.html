@@ -26,17 +26,18 @@
 <h1 id="planner-title" tabindex="-1">🔄 Notfallwiederherstellung planen (RTO/RPO)</h1>
 <p class="muted">Wählen Sie Wiederherstellungsziele aus. Sie erhalten eine beispielhafte Architekturstufe, eine Kostenklasse und Schritte zur Umsetzung. Kostenloses Werkzeug von <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <p class="muted legal">Nur zur Planung. Dies ist weder eine Wiederherstellungsgarantie noch eine Service-Level-Vereinbarung oder ein Angebot. Die Auswahl bleibt in diesem Browser.</p>
+<p class="muted" id="tier-rule-note">Dieser Leitfaden addiert zwei ordinale Punktwerte; er prüft nicht jedes Wiederherstellungsziel einzeln. Beispiel: Sowohl ein RTO im Minutenbereich mit täglicher Sicherung als auch ein RTO von Tagen mit einem RPO nahe null führen zu Stufe 2. Prüfen Sie erreichbare Wiederherstellungszeit und Datenverlust getrennt in einem dokumentierten Test. Die Kostenklassen sind feste Beispiele, keine Budgetberechnung; die Warnung erscheint nur bei Stufe 1 und der niedrigsten Budgetklasse. Ohne Warnung ist die Finanzierbarkeit nicht nachgewiesen.</p>
 <label for="rto">Ziel für die Wiederherstellungszeit (RTO): Wann muss der Dienst wieder verfügbar sein?</label>
 <select id="rto"><option value="4">Wenige Minuten (fast sofort)</option><option value="3">Unter einer Stunde</option><option value="2" selected>Am selben Tag (Stunden)</option><option value="1">Tage</option></select>
 <label for="rpo">Ziel für den Wiederherstellungspunkt (RPO): Welcher Zeitraum an Daten darf verloren gehen?</label>
 <select id="rpo"><option value="4">Nahe null (synchrone Replikation)</option><option value="3">Wenige Minuten</option><option value="2" selected>Stunden</option><option value="1">Tägliche Sicherung</option></select>
 <label for="b">Monatliches Infrastrukturbudget (USD)</label>
 <select id="b"><option value="1">Knapp (unter 5.000 USD)</option><option value="2" selected>Mittel (5.000–50.000 USD)</option><option value="3">Unternehmen (über 50.000 USD)</option></select>
-<button type="button" id="design">Wiederherstellungsstufe ermitteln</button>
+<button type="button" id="design" aria-describedby="tier-rule-note">Wiederherstellungsstufe ermitteln</button>
 <section id="out" class="r" aria-label="Beispielhafte Wiederherstellungsstufe" hidden>
 <h2 id="result-title" tabindex="-1"></h2><p id="result-description"></p>
 <p><strong>Kostenklasse:</strong> <span id="result-cost"></span></p>
-<p id="budget-warning" class="warning" hidden>Die Wiederherstellungsziele überschreiten die gewählte Budgetklasse. Prüfen Sie die Ziele oder das Budget erneut.</p>
+<p id="budget-warning" class="warning" hidden>Die vereinfachte Regel weist auf einen möglichen Budgetkonflikt zwischen Stufe 1 und der niedrigsten Budgetklasse hin. Prüfen Sie vor der Entscheidung die tatsächlichen Kosten.</p>
 <h3>Schritte zur Umsetzung</h3>
 <ul><li>Definieren Sie Wiederherstellungsstufen pro Dienst.</li><li>Automatisieren Sie das Umschalten auf Ersatzsysteme, wo möglich.</li><li>Testen Sie Wiederherstellungen monatlich.</li><li>Dokumentieren Sie RTO und RPO im Servicekatalog.</li><li>Prüfen Sie die Ziele nach jedem Vorfall.</li></ul>
 <p><a id="recovery-example-link" href="https://ziontechgroup.com/zion-app-network/brief/de/ai-backup-recovery.html#task-example" hreflang="de">Beispiel für einen Wiederherstellungstest: Wiederanlaufzeit und Datenlücke getrennt messen</a></p>

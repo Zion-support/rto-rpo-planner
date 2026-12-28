@@ -26,17 +26,18 @@
 <h1 id="planner-title" tabindex="-1">🔄 Planificateur de reprise après sinistre (RTO/RPO)</h1>
 <p class="muted">Choisissez vos objectifs de reprise pour obtenir un niveau d’architecture indicatif, une catégorie de coût et des étapes de mise en œuvre. Outil gratuit de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <p class="muted legal">Outil de planification uniquement. Il ne constitue ni une garantie de reprise, ni un accord de niveau de service, ni un devis. Les sélections restent dans ce navigateur.</p>
+<p class="muted" id="tier-rule-note">Ce guide additionne deux scores ordinaux ; il ne valide pas chaque objectif de reprise séparément. Par exemple, un RTO de quelques minutes avec sauvegarde quotidienne et un RTO de plusieurs jours avec RPO quasi nul sélectionnent tous deux le niveau 2. Vérifiez séparément le délai de restauration et la perte de données réalisables lors d’un exercice documenté. Les catégories de coût sont des exemples fixes, pas un calcul budgétaire ; l’alerte n’apparaît que pour le niveau 1 avec le budget le plus faible. L’absence d’alerte ne prouve pas la faisabilité financière.</p>
 <label for="rto">Objectif de délai de reprise (RTO) : sous quel délai le service doit-il revenir ?</label>
 <select id="rto"><option value="4">Quelques minutes (quasi immédiat)</option><option value="3">Moins d’une heure</option><option value="2" selected>Le jour même (quelques heures)</option><option value="1">Plusieurs jours</option></select>
 <label for="rpo">Objectif de point de reprise (RPO) : quelle période de données pouvez-vous perdre ?</label>
 <select id="rpo"><option value="4">Quasi nul (réplication synchrone)</option><option value="3">Quelques minutes</option><option value="2" selected>Quelques heures</option><option value="1">Sauvegarde quotidienne</option></select>
 <label for="b">Budget mensuel d’infrastructure (USD)</label>
 <select id="b"><option value="1">Limité (moins de 5 000 USD)</option><option value="2" selected>Modéré (5 000–50 000 USD)</option><option value="3">Entreprise (plus de 50 000 USD)</option></select>
-<button type="button" id="design">Estimer le niveau de reprise</button>
+<button type="button" id="design" aria-describedby="tier-rule-note">Estimer le niveau de reprise</button>
 <section id="out" class="r" aria-label="Niveau de reprise indicatif" hidden>
 <h2 id="result-title" tabindex="-1"></h2><p id="result-description"></p>
 <p><strong>Catégorie de coût:</strong> <span id="result-cost"></span></p>
-<p id="budget-warning" class="warning" hidden>Les objectifs de reprise dépassent la catégorie budgétaire sélectionnée. Revoyez les objectifs ou le budget.</p>
+<p id="budget-warning" class="warning" hidden>La règle simplifiée signale une possible inadéquation budgétaire entre le niveau 1 et la catégorie budgétaire la plus faible. Vérifiez les coûts réels avant de décider.</p>
 <h3>Étapes de mise en œuvre</h3>
 <ul><li>Définissez les niveaux de reprise par service.</li><li>Automatisez le basculement si possible.</li><li>Testez les restaurations chaque mois.</li><li>Documentez les RTO et RPO dans le catalogue de services.</li><li>Réexaminez les objectifs après chaque incident.</li></ul>
 <p><a id="recovery-example-link" href="https://ziontechgroup.com/zion-app-network/brief/fr/ai-backup-recovery.html#task-example" hreflang="fr">Exemple d’exercice de reprise : mesurer séparément le délai de rétablissement et le manque de données</a></p>

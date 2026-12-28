@@ -26,17 +26,18 @@
 <h1 id="planner-title" tabindex="-1">🔄 RTO/RPO Disaster Recovery Planner</h1>
 <p class="muted">Choose recovery targets to see an illustrative architecture tier, cost class and implementation checklist. Free tool by <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <p class="muted legal">For planning only. This is not a recovery guarantee, service level agreement or quote. Selections stay in this browser.</p>
+<p class="muted" id="tier-rule-note">This guide adds two ordinal scores; it does not validate each recovery target separately. For example, a minutes-level RTO with daily backup and a days-level RTO with near-zero RPO both select Tier 2. Verify achievable restoration time and data loss separately in a documented drill. The cost classes are fixed examples, not a budget calculation; the warning appears only for Tier 1 with the lowest budget class. No warning does not establish affordability.</p>
 <label for="rto">Recovery time objective (RTO): how quickly must the service return?</label>
 <select id="rto"><option value="4">Minutes (near-zero)</option><option value="3">Under 1 hour</option><option value="2" selected>Same day (hours)</option><option value="1">Days</option></select>
 <label for="rpo">Recovery point objective (RPO): how much data loss can you tolerate?</label>
 <select id="rpo"><option value="4">Near-zero (synchronous replication)</option><option value="3">Minutes</option><option value="2" selected>Hours</option><option value="1">Daily backup</option></select>
 <label for="b">Monthly infrastructure budget (USD)</label>
 <select id="b"><option value="1">Lean (under USD 5,000)</option><option value="2" selected>Moderate (USD 5,000–50,000)</option><option value="3">Enterprise (over USD 50,000)</option></select>
-<button type="button" id="design">Design my DR tier</button>
+<button type="button" id="design" aria-describedby="tier-rule-note">Design my DR tier</button>
 <section id="out" class="r" aria-label="Illustrative recovery tier" hidden>
 <h2 id="result-title" tabindex="-1"></h2><p id="result-description"></p>
 <p><strong>Cost class:</strong> <span id="result-cost"></span></p>
-<p id="budget-warning" class="warning" hidden>Your recovery targets exceed the selected budget class. Review the targets or the budget.</p>
+<p id="budget-warning" class="warning" hidden>The simplified rule flags a possible budget mismatch for Tier 1 and the lowest budget class. Verify actual costs before deciding.</p>
 <h3>Implementation checklist</h3>
 <ul><li>Define recovery tiers for each service.</li><li>Automate failover where possible.</li><li>Test restores monthly.</li><li>Document RTO and RPO in the service catalog.</li><li>Review the targets after each incident.</li></ul>
 <p><a id="recovery-example-link" href="https://ziontechgroup.com/zion-app-network/brief/en/ai-backup-recovery.html#task-example" hreflang="en">Worked recovery drill: measure service restoration time and the data gap separately</a></p>

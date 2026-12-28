@@ -86,3 +86,40 @@ test('footer Plans destination language and explicit English fallback', () => {
     assert.deepEqual(links.map(([,href,attrs,label]) => [href,attrs,label]), [expected[lang]], lang);
   }
 });
+
+const tierRuleContract={
+  "en": [
+    "This guide adds two ordinal scores; it does not validate each recovery target separately. For example, a minutes-level RTO with daily backup and a days-level RTO with near-zero RPO both select Tier 2. Verify achievable restoration time and data loss separately in a documented drill. The cost classes are fixed examples, not a budget calculation; the warning appears only for Tier 1 with the lowest budget class. No warning does not establish affordability.",
+    "The simplified rule flags a possible budget mismatch for Tier 1 and the lowest budget class. Verify actual costs before deciding."
+  ],
+  "pt-BR": [
+    "Este guia soma duas pontuações ordinais; não valida cada meta de recuperação separadamente. Por exemplo, RTO de minutos com backup diário e RTO de dias com RPO quase zero selecionam ambos o nível 2. Verifique separadamente o tempo de restauração e a perda de dados alcançáveis em um teste documentado. As faixas de custo são exemplos fixos, não um cálculo de orçamento; o alerta aparece apenas para o nível 1 com a menor faixa de orçamento. A ausência de alerta não comprova viabilidade financeira.",
+    "A regra simplificada sinaliza uma possível incompatibilidade de orçamento entre o nível 1 e a menor faixa de orçamento. Verifique os custos reais antes de decidir."
+  ],
+  "es": [
+    "Esta guía suma dos puntuaciones ordinales; no valida cada objetivo de recuperación por separado. Por ejemplo, un RTO de minutos con copia de seguridad diaria y un RTO de días con RPO casi cero seleccionan ambos el nivel 2. Verifique por separado el tiempo de restauración y la pérdida de datos alcanzables en una prueba documentada. Las franjas de costo son ejemplos fijos, no un cálculo del presupuesto; la alerta aparece solo para el nivel 1 con la franja presupuestaria más baja. La ausencia de alerta no demuestra viabilidad financiera.",
+    "La regla simplificada señala una posible incompatibilidad presupuestaria entre el nivel 1 y la franja más baja. Verifique los costos reales antes de decidir."
+  ],
+  "fr": [
+    "Ce guide additionne deux scores ordinaux ; il ne valide pas chaque objectif de reprise séparément. Par exemple, un RTO de quelques minutes avec sauvegarde quotidienne et un RTO de plusieurs jours avec RPO quasi nul sélectionnent tous deux le niveau 2. Vérifiez séparément le délai de restauration et la perte de données réalisables lors d’un exercice documenté. Les catégories de coût sont des exemples fixes, pas un calcul budgétaire ; l’alerte n’apparaît que pour le niveau 1 avec le budget le plus faible. L’absence d’alerte ne prouve pas la faisabilité financière.",
+    "La règle simplifiée signale une possible inadéquation budgétaire entre le niveau 1 et la catégorie budgétaire la plus faible. Vérifiez les coûts réels avant de décider."
+  ],
+  "de": [
+    "Dieser Leitfaden addiert zwei ordinale Punktwerte; er prüft nicht jedes Wiederherstellungsziel einzeln. Beispiel: Sowohl ein RTO im Minutenbereich mit täglicher Sicherung als auch ein RTO von Tagen mit einem RPO nahe null führen zu Stufe 2. Prüfen Sie erreichbare Wiederherstellungszeit und Datenverlust getrennt in einem dokumentierten Test. Die Kostenklassen sind feste Beispiele, keine Budgetberechnung; die Warnung erscheint nur bei Stufe 1 und der niedrigsten Budgetklasse. Ohne Warnung ist die Finanzierbarkeit nicht nachgewiesen.",
+    "Die vereinfachte Regel weist auf einen möglichen Budgetkonflikt zwischen Stufe 1 und der niedrigsten Budgetklasse hin. Prüfen Sie vor der Entscheidung die tatsächlichen Kosten."
+  ]
+};
+
+test('five visible tier-rule and budget-warning disclosures match independent contract', () => {
+  for(const lang of choices) {
+    const html=fs.readFileSync(new URL('../'+filename(lang),import.meta.url),'utf8');
+    const [note,warn]=tierRuleContract[lang];
+    assert.equal(html.split('<p class="muted" id="tier-rule-note">'+note+'</p>').length,2,lang);
+    assert.ok(html.includes('id="design" aria-describedby="tier-rule-note"'),lang);
+    assert.ok(html.includes('<p id="budget-warning" class="warning" hidden>'+warn+'</p>'),lang);
+  }
+  assert.deepEqual(planFor(4,1,1),{tier:2,warning:false});
+  assert.deepEqual(planFor(1,4,1),{tier:2,warning:false});
+  assert.deepEqual(planFor(4,4,1),{tier:1,warning:true});
+  assert.deepEqual(planFor(4,4,2),{tier:1,warning:false});
+});

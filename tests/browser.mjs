@@ -32,6 +32,28 @@ const discoveryURL = lang => 'https://ziontechgroup.com' + discoveryPaths[lang] 
 const discoveryLocales = new Map(choices.map(lang=>[discoveryURL(lang).split('#')[0],lang]));
 const plansURL = lang => 'https://ziontechgroup.com' + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
 const plansLocales = new Map([['https://ziontechgroup.com/plans/','pt-BR'],['https://ziontechgroup.com/en/plans/','en']]);
+const tierRuleContract={
+  "en": [
+    "This guide adds two ordinal scores; it does not validate each recovery target separately. For example, a minutes-level RTO with daily backup and a days-level RTO with near-zero RPO both select Tier 2. Verify achievable restoration time and data loss separately in a documented drill. The cost classes are fixed examples, not a budget calculation; the warning appears only for Tier 1 with the lowest budget class. No warning does not establish affordability.",
+    "The simplified rule flags a possible budget mismatch for Tier 1 and the lowest budget class. Verify actual costs before deciding."
+  ],
+  "pt-BR": [
+    "Este guia soma duas pontuações ordinais; não valida cada meta de recuperação separadamente. Por exemplo, RTO de minutos com backup diário e RTO de dias com RPO quase zero selecionam ambos o nível 2. Verifique separadamente o tempo de restauração e a perda de dados alcançáveis em um teste documentado. As faixas de custo são exemplos fixos, não um cálculo de orçamento; o alerta aparece apenas para o nível 1 com a menor faixa de orçamento. A ausência de alerta não comprova viabilidade financeira.",
+    "A regra simplificada sinaliza uma possível incompatibilidade de orçamento entre o nível 1 e a menor faixa de orçamento. Verifique os custos reais antes de decidir."
+  ],
+  "es": [
+    "Esta guía suma dos puntuaciones ordinales; no valida cada objetivo de recuperación por separado. Por ejemplo, un RTO de minutos con copia de seguridad diaria y un RTO de días con RPO casi cero seleccionan ambos el nivel 2. Verifique por separado el tiempo de restauración y la pérdida de datos alcanzables en una prueba documentada. Las franjas de costo son ejemplos fijos, no un cálculo del presupuesto; la alerta aparece solo para el nivel 1 con la franja presupuestaria más baja. La ausencia de alerta no demuestra viabilidad financiera.",
+    "La regla simplificada señala una posible incompatibilidad presupuestaria entre el nivel 1 y la franja más baja. Verifique los costos reales antes de decidir."
+  ],
+  "fr": [
+    "Ce guide additionne deux scores ordinaux ; il ne valide pas chaque objectif de reprise séparément. Par exemple, un RTO de quelques minutes avec sauvegarde quotidienne et un RTO de plusieurs jours avec RPO quasi nul sélectionnent tous deux le niveau 2. Vérifiez séparément le délai de restauration et la perte de données réalisables lors d’un exercice documenté. Les catégories de coût sont des exemples fixes, pas un calcul budgétaire ; l’alerte n’apparaît que pour le niveau 1 avec le budget le plus faible. L’absence d’alerte ne prouve pas la faisabilité financière.",
+    "La règle simplifiée signale une possible inadéquation budgétaire entre le niveau 1 et la catégorie budgétaire la plus faible. Vérifiez les coûts réels avant de décider."
+  ],
+  "de": [
+    "Dieser Leitfaden addiert zwei ordinale Punktwerte; er prüft nicht jedes Wiederherstellungsziel einzeln. Beispiel: Sowohl ein RTO im Minutenbereich mit täglicher Sicherung als auch ein RTO von Tagen mit einem RPO nahe null führen zu Stufe 2. Prüfen Sie erreichbare Wiederherstellungszeit und Datenverlust getrennt in einem dokumentierten Test. Die Kostenklassen sind feste Beispiele, keine Budgetberechnung; die Warnung erscheint nur bei Stufe 1 und der niedrigsten Budgetklasse. Ohne Warnung ist die Finanzierbarkeit nicht nachgewiesen.",
+    "Die vereinfachte Regel weist auf einen möglichen Budgetkonflikt zwischen Stufe 1 und der niedrigsten Budgetklasse hin. Prüfen Sie vor der Entscheidung die tatsächlichen Kosten."
+  ]
+};
 const browser = await chromium.launch({headless:true});
 try {
   for(const width of [390,1366]) {
@@ -79,6 +101,10 @@ try {
       await focus('#planner-title');
       assert.equal(await page.locator('form').count(),0);
       assert.equal(await page.locator('#out').isVisible(),false);
+      const [note,warn]=tierRuleContract[lang];
+      assert.equal(await page.locator('#tier-rule-note').innerText(),note);
+      assert.equal(await page.locator('#design').getAttribute('aria-describedby'),'tier-rule-note');
+      assert.equal(await page.locator('#budget-warning').textContent(),warn);
       assert.equal(await page.locator('#rto').inputValue(),'2');
       assert.equal(await page.locator('#rpo').inputValue(),'2');
       assert.equal(await page.locator('#b').inputValue(),'2');
@@ -99,6 +125,8 @@ try {
       await focus('#result-title');
       assert.equal(await page.locator('#out').getAttribute('data-tier'),'1');
       assert.equal(await page.locator('#budget-warning').isVisible(),true);
+      assert.equal(await page.locator('#budget-warning').innerText(),warn);
+      assert.equal(await page.locator('#tier-rule-note').innerText(),note);
       await page.locator('#b').selectOption('2');
       await page.locator('#design').press('Space');
       await focus('#result-title');
@@ -107,6 +135,18 @@ try {
       await page.locator('#rpo').selectOption('2');
       await page.locator('#design').press('Enter');
       assert.equal(await page.locator('#out').getAttribute('data-tier'),'2');
+      // Extreme individual targets can collapse to the same illustrative tier; neither proves feasibility.
+      for(const [rto,rpo] of [['4','1'],['1','4']]) {
+        await page.locator('#rto').selectOption(rto);
+        await page.locator('#rpo').selectOption(rpo);
+        await page.locator('#b').selectOption('1');
+        await page.locator('#design').press('Enter');
+        await focus('#result-title');
+        assert.equal(await page.locator('#out').getAttribute('data-tier'),'2');
+        assert.equal(await page.locator('#budget-warning').isVisible(),false);
+        assert.equal(await page.locator('#tier-rule-note').innerText(),note);
+      }
+      await page.locator('#b').selectOption('2');
       await page.locator('#rto').selectOption('1');
       await page.locator('#rpo').selectOption('1');
       await page.locator('#design').press('Enter');

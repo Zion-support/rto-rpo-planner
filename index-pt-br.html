@@ -26,17 +26,18 @@
 <h1 id="planner-title" tabindex="-1">🔄 Planejador de recuperação de desastres (RTO/RPO)</h1>
 <p class="muted">Defina as metas de recuperação para ver um nível ilustrativo de arquitetura, uma faixa de custo e uma lista de etapas de implementação. Ferramenta gratuita da <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <p class="muted legal">Apenas para planejamento. Não é garantia de recuperação, acordo de nível de serviço nem cotação. As escolhas ficam neste navegador.</p>
+<p class="muted" id="tier-rule-note">Este guia soma duas pontuações ordinais; não valida cada meta de recuperação separadamente. Por exemplo, RTO de minutos com backup diário e RTO de dias com RPO quase zero selecionam ambos o nível 2. Verifique separadamente o tempo de restauração e a perda de dados alcançáveis em um teste documentado. As faixas de custo são exemplos fixos, não um cálculo de orçamento; o alerta aparece apenas para o nível 1 com a menor faixa de orçamento. A ausência de alerta não comprova viabilidade financeira.</p>
 <label for="rto">Meta de tempo de recuperação (RTO): em quanto tempo o serviço precisa voltar?</label>
 <select id="rto"><option value="4">Minutos (quase imediato)</option><option value="3">Menos de 1 hora</option><option value="2" selected>No mesmo dia (horas)</option><option value="1">Dias</option></select>
 <label for="rpo">Meta de ponto de recuperação (RPO): quanto tempo de dados você pode perder?</label>
 <select id="rpo"><option value="4">Quase zero (replicação síncrona)</option><option value="3">Minutos</option><option value="2" selected>Horas</option><option value="1">Backup diário</option></select>
 <label for="b">Orçamento mensal de infraestrutura (USD)</label>
 <select id="b"><option value="1">Enxuto (abaixo de USD 5.000)</option><option value="2" selected>Moderado (USD 5.000–50.000)</option><option value="3">Empresarial (acima de USD 50.000)</option></select>
-<button type="button" id="design">Estimar o nível de recuperação</button>
+<button type="button" id="design" aria-describedby="tier-rule-note">Estimar o nível de recuperação</button>
 <section id="out" class="r" aria-label="Nível ilustrativo de recuperação" hidden>
 <h2 id="result-title" tabindex="-1"></h2><p id="result-description"></p>
 <p><strong>Faixa de custo:</strong> <span id="result-cost"></span></p>
-<p id="budget-warning" class="warning" hidden>As metas de recuperação superam a faixa de orçamento selecionada. Revise as metas ou o orçamento.</p>
+<p id="budget-warning" class="warning" hidden>A regra simplificada sinaliza uma possível incompatibilidade de orçamento entre o nível 1 e a menor faixa de orçamento. Verifique os custos reais antes de decidir.</p>
 <h3>Etapas de implementação</h3>
 <ul><li>Defina os níveis de recuperação por serviço.</li><li>Automatize a transferência para o ambiente de contingência quando possível.</li><li>Teste a restauração mensalmente.</li><li>Documente RTO e RPO no catálogo de serviços.</li><li>Revise as metas após cada incidente.</li></ul>
 <p><a id="recovery-example-link" href="https://ziontechgroup.com/zion-app-network/brief/pt/ai-backup-recovery.html#task-example" hreflang="pt-BR">Exemplo de teste de recuperação: meça separadamente o tempo de restabelecimento e a lacuna de dados</a></p>

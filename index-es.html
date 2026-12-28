@@ -26,17 +26,18 @@
 <h1 id="planner-title" tabindex="-1">🔄 Planificador de recuperación ante desastres (RTO/RPO)</h1>
 <p class="muted">Elige tus objetivos de recuperación para ver un nivel orientativo de arquitectura, una franja de coste y una lista de pasos de implementación. Herramienta gratuita de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
 <p class="muted legal">Solo para planificación. No constituye una garantía de recuperación, un acuerdo de nivel de servicio ni una cotización. Las selecciones quedan en este navegador.</p>
+<p class="muted" id="tier-rule-note">Esta guía suma dos puntuaciones ordinales; no valida cada objetivo de recuperación por separado. Por ejemplo, un RTO de minutos con copia de seguridad diaria y un RTO de días con RPO casi cero seleccionan ambos el nivel 2. Verifique por separado el tiempo de restauración y la pérdida de datos alcanzables en una prueba documentada. Las franjas de costo son ejemplos fijos, no un cálculo del presupuesto; la alerta aparece solo para el nivel 1 con la franja presupuestaria más baja. La ausencia de alerta no demuestra viabilidad financiera.</p>
 <label for="rto">Objetivo de tiempo de recuperación (RTO): ¿cuándo debe volver el servicio?</label>
 <select id="rto"><option value="4">Minutos (casi inmediato)</option><option value="3">Menos de 1 hora</option><option value="2" selected>El mismo día (horas)</option><option value="1">Días</option></select>
 <label for="rpo">Objetivo de punto de recuperación (RPO): ¿cuánto tiempo de datos puedes perder?</label>
 <select id="rpo"><option value="4">Casi cero (replicación síncrona)</option><option value="3">Minutos</option><option value="2" selected>Horas</option><option value="1">Copia de seguridad diaria</option></select>
 <label for="b">Presupuesto mensual de infraestructura (USD)</label>
 <select id="b"><option value="1">Ajustado (menos de 5.000 USD)</option><option value="2" selected>Moderado (5.000–50.000 USD)</option><option value="3">Empresarial (más de 50.000 USD)</option></select>
-<button type="button" id="design">Estimar el nivel de recuperación</button>
+<button type="button" id="design" aria-describedby="tier-rule-note">Estimar el nivel de recuperación</button>
 <section id="out" class="r" aria-label="Nivel orientativo de recuperación" hidden>
 <h2 id="result-title" tabindex="-1"></h2><p id="result-description"></p>
 <p><strong>Franja de coste:</strong> <span id="result-cost"></span></p>
-<p id="budget-warning" class="warning" hidden>Los objetivos de recuperación superan la franja de presupuesto seleccionada. Revisa los objetivos o el presupuesto.</p>
+<p id="budget-warning" class="warning" hidden>La regla simplificada señala una posible incompatibilidad presupuestaria entre el nivel 1 y la franja más baja. Verifique los costos reales antes de decidir.</p>
 <h3>Pasos de implementación</h3>
 <ul><li>Define niveles de recuperación por servicio.</li><li>Automatiza la conmutación por error cuando sea posible.</li><li>Prueba las restauraciones cada mes.</li><li>Documenta RTO y RPO en el catálogo de servicios.</li><li>Revisa los objetivos después de cada incidente.</li></ul>
 <p><a id="recovery-example-link" href="https://ziontechgroup.com/zion-app-network/brief/es/ai-backup-recovery.html#task-example" hreflang="es">Ejemplo de prueba de recuperación: mide por separado el tiempo de restablecimiento y la pérdida de datos</a></p>
