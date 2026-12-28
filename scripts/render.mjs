@@ -42,8 +42,8 @@ export function render(lang) {
   const plans = lang === 'en' ? labeledOriginal(18) :
     anchor(18, c.links[16], ' hreflang="' + (lang === 'pt-BR' ? lang : 'en') + '"',
       lang === 'pt-BR' ? site + '/plans/' : originalLinks[18]);
-  const discovery = lang === 'pt-BR' ? labeledOriginal(19) :
-    anchor(19, c.links[17], '', site + '/' + lang + '/discovery/');
+  const discovery = anchor(19, c.links[17], ' hreflang="' + lang + '"',
+    site + '/' + (lang === 'pt-BR' ? 'pt' : lang) + '/discovery/#dq');
   const directory = anchor(17, c.links[15], ' hreflang="' + lang + '"',
     originalLinks[17] + 'directory-' + (lang === 'pt-BR' ? 'pt' : lang) + '.html');
   const relatedGreen = index => lang === 'en' ? labeledOriginal(index) :
