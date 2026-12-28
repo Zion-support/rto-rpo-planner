@@ -26,8 +26,11 @@ test('all locales keep 21 links in order and preserve 11 options and native focu
   const greenPaths = {en:'', 'pt-BR':'index-pt-br.html',es:'index-es.html',fr:'index-fr.html',de:'index-de.html'};
   const rma = 'https://ziontechgroup.com/zion-ai-rma-tracker/';
   assert.equal(originalLinks[15],rma);
-  const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
+  const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/pt/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
   assert.equal(originalLinks[6],green);
+  const readme=fs.readFileSync(new URL('../README.md',import.meta.url),'utf8');
+  assert.ok(readme.includes('illustrative local resilience tier selector'));
+  for(const path of Object.values(discoveryPaths))assert.ok(readme.includes('https://ziontechgroup.com'+path+'#dq'));
   for (const lang of choices) {
     const html = fs.readFileSync(new URL('../'+filename(lang), import.meta.url),'utf8');
     assert.ok(html.includes('<html lang="'+lang+'">'));
@@ -36,7 +39,8 @@ test('all locales keep 21 links in order and preserve 11 options and native focu
     destinations[6] = green + greenPaths[lang];
     destinations[15] = rma + (lang==='en'?'':filename(lang));
     destinations[18] = lang === 'pt-BR' ? 'https://ziontechgroup.com/plans/' : 'https://ziontechgroup.com/en/plans/';
-    destinations[19] = 'https://ziontechgroup.com' + discoveryPaths[lang];
+    destinations[19] = 'https://ziontechgroup.com' + discoveryPaths[lang] + '#dq';
+    assert.equal(html.split('<a href="'+destinations[19]+'" hreflang="'+lang+'">').length-1,1);
     const suffix = {'en':'en','pt-BR':'pt','es':'es','fr':'fr','de':'de'}[lang];
     destinations[17] = 'https://ziontechgroup.com/zion-app-network/directory-' + suffix + '.html';
     const directoryTags = [...html.matchAll(/<a href="(https:\/\/ziontechgroup\.com\/zion-app-network\/directory-[a-z]+\.html)"([^>]*)>/g)];

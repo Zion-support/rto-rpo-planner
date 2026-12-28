@@ -27,9 +27,9 @@ const directoryURL = lang => 'https://ziontechgroup.com/zion-app-network/directo
 const recoveryURL = lang => 'https://ziontechgroup.com/zion-app-network/brief/'+directoryPaths[lang]+'/ai-backup-recovery.html';
 const recoveryLocales = new Map(choices.map(lang=>[recoveryURL(lang),lang]));
 const directoryLocales = new Map(choices.map(lang=>[directoryURL(lang),lang]));
-const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
-const discoveryURL = lang => 'https://ziontechgroup.com' + discoveryPaths[lang];
-const discoveryLocales = new Map(choices.map(lang=>[discoveryURL(lang),lang]));
+const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/pt/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
+const discoveryURL = lang => 'https://ziontechgroup.com' + discoveryPaths[lang] + '#dq';
+const discoveryLocales = new Map(choices.map(lang=>[discoveryURL(lang).split('#')[0],lang]));
 const plansURL = lang => 'https://ziontechgroup.com' + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
 const plansLocales = new Map([['https://ziontechgroup.com/plans/','pt-BR'],['https://ziontechgroup.com/en/plans/','en']]);
 const browser = await chromium.launch({headless:true});
@@ -59,8 +59,8 @@ try {
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+directoryLocales.get(u)+'"><title>Directory target</title><h1>Directory target</h1></html>'});
       }
       // Mirror the known locale routes without loading or submitting a Discovery form.
-      if(discoveryLocales.has(u)) {
-        return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+discoveryLocales.get(u)+'"><title>Discovery target</title><h1>Discovery target</h1></html>'});
+      if(discoveryLocales.has(u) && route.request().method()==='GET') {
+        return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+discoveryLocales.get(u)+'"><title>Discovery target</title><h1>Discovery target</h1><section id="dq">Free questionnaire</section></html>'});
       }
       if(plansLocales.has(u)) {
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+plansLocales.get(u)+'"><title>Plans target</title><h1>Plans target</h1></html>'});
@@ -190,6 +190,8 @@ try {
       await page.keyboard.press('Enter');
       await page.waitForURL(discoveryURL(lang));
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('#dq').count(),1);
+      assert.equal(await page.locator('#dq').isVisible(),true);
       await page.goto(local(lang));
       await page.locator('#design').press('Enter');
       await focus('#result-title');
