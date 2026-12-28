@@ -25,6 +25,8 @@ const rmaLocales = new Map(choices.map(lang=>[rmaURL(lang),lang]));
 const directoryPaths = {en:'en', 'pt-BR':'pt', es:'es', fr:'fr', de:'de'};
 const directoryURL = lang => 'https://ziontechgroup.com/zion-app-network/directory-'+directoryPaths[lang]+'.html';
 const recoveryURL = lang => 'https://ziontechgroup.com/zion-app-network/brief/'+directoryPaths[lang]+'/ai-backup-recovery.html';
+const timelineURL = lang => 'https://ziontechgroup.com/zion-app-network/brief/'+directoryPaths[lang]+'/incident-timeline-builder.html';
+const timelineLocales = new Map(choices.map(lang=>[timelineURL(lang),lang]));
 const recoveryLocales = new Map(choices.map(lang=>[recoveryURL(lang),lang]));
 const directoryLocales = new Map(choices.map(lang=>[directoryURL(lang),lang]));
 const discoveryPaths = {en:'/en/discovery/', 'pt-BR':'/pt/discovery/', es:'/es/discovery/', fr:'/fr/discovery/', de:'/de/discovery/'};
@@ -76,6 +78,10 @@ try {
       if(recoveryLocales.has(u)) {
         const lang=recoveryLocales.get(u);
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+lang+'"><title>Recovery guide fixture</title><main><a href="#entry">Guide introduction</a><section id="task-example"><a href="/zion-app-network/cases-'+directoryPaths[lang]+'.html#restore">Recovery task</a><h2>Recovery drill</h2></section></main></html>'});
+      }
+      if(timelineLocales.has(u) && route.request().method()==='GET' && route.request().postData()===null) {
+        const lang=timelineLocales.get(u);
+        return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+lang+'"><title>Timeline guide fixture</title><main><a href="#entry">Guide introduction</a><section id="task-example"><a href="/zion-app-network/cases-'+directoryPaths[lang]+'.html#restore">Timeline task</a><h2>Recovery drill</h2></section></main></html>'});
       }
       if(directoryLocales.has(u)) {
         return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="'+directoryLocales.get(u)+'"><title>Directory target</title><h1>Directory target</h1></html>'});
@@ -161,6 +167,15 @@ try {
       assert.equal(await recoveryLink.getAttribute('href'),recoveryURL(lang)+'#task-example');
       assert.equal(await recoveryLink.getAttribute('hreflang'),lang);
       assert.ok((await recoveryLink.innerText()).trim());
+      await page.keyboard.press('Tab');
+      await focus('#timeline-example-link');
+      const timeline=page.locator('#timeline-example-link');
+      assert.equal(await timeline.getAttribute('href'),timelineURL(lang)+'#task-example');
+      assert.equal(await timeline.getAttribute('lang'),lang);
+      assert.equal(await timeline.getAttribute('hreflang'),lang);
+      assert.equal(await timeline.getAttribute('aria-describedby'),'timeline-note');
+      const text=await page.locator('#timeline-note').innerText();
+      for(const token of ['10:00','10:08','10:18','18']) assert.ok(text.includes(token));
       const beforeDirectory = page.locator('.net a, footer > p:nth-of-type(2) a:not(:last-child)');
       assert.equal(await beforeDirectory.count(),15);
       for (const link of await beforeDirectory.all()) {
@@ -243,6 +258,24 @@ try {
       // The public section itself is not focusable; Tab starts inside its native fragment.
       await page.keyboard.press('Tab');
       await focus('#task-example a');
+      await page.goto(local(lang));
+      await page.locator('#design').press('Enter');
+      await focus('#result-title');
+      await page.keyboard.press('Tab');
+      await focus('#recovery-example-link');
+      await page.keyboard.press('Tab');
+      await focus('#timeline-example-link');
+      await Promise.all([page.waitForURL(timelineURL(lang)+'#task-example'),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('#task-example').count(),1);
+      assert.equal(await page.locator('form').count(),0);
+      await page.keyboard.press('Tab');
+      await focus('#task-example a');
+      await page.goBack();
+      await page.waitForURL(local(lang));
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.deepEqual(await page.locator('select').evaluateAll(es=>es.map(e=>e.value)),['2','2','2']);
+      console.log(lang+' '+width+'px: incident timeline native fragment fixture and Back; no form or transfer');
       console.log(lang+' '+width+'px: worked recovery example and native sequential focus verified');
       console.log(lang+' '+width+'px: all 4 tiers, budget warning, keyboard focus, '+next+' link, localized directory, picker and Discovery verified');
     }

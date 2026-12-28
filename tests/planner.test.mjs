@@ -123,3 +123,38 @@ test('five visible tier-rule and budget-warning disclosures match independent co
   assert.deepEqual(planFor(4,4,1),{tier:1,warning:true});
   assert.deepEqual(planFor(4,4,2),{tier:1,warning:false});
 });
+
+const timelineContract={
+  "en": [
+    "Fictional drill: outage at 10:00, process running at 10:08, agreed service acceptance test passes at 10:18. If that test defines restored service, the elapsed recovery time is 18 minutes, not 8. Keep the same time zone and record the outage, restart, test result and reviewer; measure the data gap separately. This planner does not collect evidence or confirm recovery.",
+    "Work through the incident timeline example"
+  ],
+  "pt-BR": [
+    "Teste fictício: indisponibilidade às 10:00, processo em execução às 10:08 e teste de aceite do serviço acordado aprovado às 10:18. Se esse teste define o serviço restabelecido, o tempo de recuperação decorrido é de 18 minutos, não 8. Use o mesmo fuso horário e registre a indisponibilidade, o reinício, o resultado do teste e o responsável pela revisão; meça a lacuna de dados separadamente. Este planejador não coleta evidências nem confirma a recuperação.",
+    "Percorrer o exemplo de cronologia do incidente"
+  ],
+  "es": [
+    "Prueba ficticia: caída a las 10:00, proceso en ejecución a las 10:08 y prueba de aceptación del servicio acordada superada a las 10:18. Si esa prueba define el servicio restablecido, el tiempo de recuperación transcurrido es de 18 minutos, no 8. Utiliza la misma zona horaria y registra la caída, el reinicio, el resultado de la prueba y el responsable de la revisión; mide la pérdida de datos por separado. Este planificador no recopila evidencias ni confirma la recuperación.",
+    "Revisar el ejemplo de cronología del incidente"
+  ],
+  "fr": [
+    "Exercice fictif : panne à 10:00, processus en cours à 10:08 et test d’acceptation du service convenu réussi à 10:18. Si ce test définit le service rétabli, le délai de reprise écoulé est de 18 minutes, et non 8. Utilisez le même fuseau horaire et consignez la panne, le redémarrage, le résultat du test et la personne chargée de la revue ; mesurez séparément le manque de données. Ce planificateur ne collecte pas de preuves et ne confirme pas la reprise.",
+    "Parcourir l’exemple de chronologie de l’incident"
+  ],
+  "de": [
+    "Fiktiver Test: Ausfall um 10:00 Uhr, Prozess läuft um 10:08 Uhr, vereinbarter Abnahmetest des Dienstes um 10:18 Uhr bestanden. Wenn dieser Test den wiederhergestellten Dienst definiert, beträgt die verstrichene Wiederherstellungszeit 18 Minuten, nicht 8. Verwenden Sie dieselbe Zeitzone und dokumentieren Sie Ausfall, Neustart, Testergebnis und prüfende Person; messen Sie die Datenlücke getrennt. Dieser Planer sammelt keine Nachweise und bestätigt keine Wiederherstellung.",
+    "Das Beispiel zum Störungsverlauf durchgehen"
+  ]
+};
+test('timeline evidence distinguishes restart and accepted restoration in all five locales',()=>{
+  for(const lang of choices){
+    const html=fs.readFileSync(new URL('../'+filename(lang),import.meta.url),'utf8');
+    const [note,label]=timelineContract[lang];
+    const href='https://ziontechgroup.com/zion-app-network/brief/'+(lang==='pt-BR'?'pt':lang)+'/incident-timeline-builder.html#task-example';
+    assert.ok(html.includes('<p id="timeline-note">'+note+'</p>'),lang);
+    assert.ok(html.includes('<a id="timeline-example-link" href="'+href+'" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="timeline-note">'+label+'</a>'),lang);
+    const out=html.split('<section id="out"')[1].split('</section>')[0];
+    assert.ok(out.includes(' hidden>')&&out.includes('id="timeline-note"')&&out.includes('id="recovery-example-link"'));
+    assert.equal([...html.matchAll(/<a\b/g)].length,29);
+  }
+});
